@@ -13,7 +13,7 @@
 <meta property="og:description" content="Cours de surf de 2 h, dès 10 ans, débutants et intermédiaires. Avec Stéphane, 15 ans d’expérience à Saint-Gilles.">
 <meta property="og:url" content="https://louistinti.github.io/mojo-surf/">
 <meta property="og:image" content="https://louistinti.github.io/mojo-surf/assets/img/truck_boards.jpeg">
-<meta name="theme-color" content="#1b2150">
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,10 +30,10 @@
   "sameAs": ["https://maps.app.goo.gl/wCiQ2QshkwwX46Ug9"]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231b2150%27/%3E%3Cpath d=%27M5 19c4 0 4-6 8-6s4 6 8 6 4-6 8-6%27 fill=%27none%27 stroke=%27%23e6cb98%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%233f62a8%27/%3E%3Cpath d=%27M5 19c4 0 4-6 8-6s4 6 8 6 4-6 8-6%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/truck_boards.jpeg">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/main.js"></script>
@@ -42,16 +42,10 @@
 <a class="skip" href="#main">Aller au contenu</a>
 
 <div class="page" id="top">
-<canvas class="river" aria-hidden="true"></canvas>
 
 <header class="hero" id="hero">
-  <div class="hero-media">
-    <img class="hero-poster" src="assets/img/truck_boards.jpeg" alt="Le camion Mojo Surf et ses planches en éventail sur un parking de dune" width="1280" height="720" fetchpriority="high">
-  </div>
-  <div class="hero-veil" aria-hidden="true"></div>
-
   <nav class="nav" aria-label="Navigation principale">
-    <a class="brand" href="#top">Mojo Surf</a>
+    <a class="brand" href="#top" translate="no">Mojo Surf</a>
     <div class="nav-links">
       <a href="#a-propos">À propos</a>
       <a href="#cours">Le cours</a>
@@ -64,19 +58,43 @@
     </div>
   </nav>
 
-  <div class="hero-foot">
-    <div class="hero-title">
-      <p class="hero-kicker">École de surf · <span class="nowrap">Saint-Gilles-Croix-de-Vie</span></p>
-      <h1>Mojo Surf</h1>
-      <p class="hero-lede">Cours de surf de 2&nbsp;h toute l’année, dès 10&nbsp;ans, débutants et intermédiaires.</p>
+  <div class="hero-stage">
+    <div class="hero-media">
+      <img class="hero-poster" src="assets/img/truck_boards.jpeg" alt="Le camion Mojo Surf et ses planches en éventail sur un parking de dune" width="1280" height="720" fetchpriority="high">
     </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <!-- Grand écran : la forme blanche dessine une vague qui déferle, la vidéo se voit dans le creux -->
+    <svg class="hero-shape" aria-hidden="true" focusable="false" viewBox="0 0 1440 860" preserveAspectRatio="none">
+      <path class="hero-foam" d="M0 0 H560 C 720 10, 900 90, 960 240 C 985 310, 950 345, 915 320 C 890 245, 820 185, 740 185 C 630 185, 570 300, 570 430 C 570 600, 700 750, 900 800 C 1060 830, 1260 770, 1440 800 V860 H0 Z"/>
+      <path class="hero-line" opacity=".55" d="M700 150 C 590 180, 520 300, 522 440 C 524 600, 640 760, 860 824"/>
+      <path class="hero-line" opacity=".3" d="M640 110 C 530 160, 468 300, 472 450 C 476 600, 560 740, 720 830"/>
+      <path class="hero-line" opacity=".4" d="M690 60 C 800 80, 890 140, 930 230"/>
+      <g class="hero-foam">
+        <circle cx="1006" cy="300" r="11"/><circle cx="1042" cy="352" r="6"/><circle cx="968" cy="388" r="9"/>
+        <circle cx="934" cy="424" r="5"/><circle cx="1004" cy="196" r="6"/><circle cx="1060" cy="262" r="4"/>
+      </g>
+    </svg>
+    <!-- Téléphone et tablette : la vidéo en haut, une vague blanche monte du bas et déferle à droite -->
+    <svg class="hero-swell" aria-hidden="true" focusable="false" viewBox="0 0 400 104" preserveAspectRatio="none">
+      <path class="hero-foam" d="M0 104 V60 C 52 62, 104 46, 164 42 C 222 38, 264 24, 300 10 C 322 1, 350 4, 356 26 C 346 15, 328 17, 324 31 C 320 47, 346 60, 400 54 V104 Z"/>
+      <path class="hero-line" opacity=".55" d="M0 76 C 64 76, 124 62, 184 58 C 238 54, 276 40, 306 24"/>
+      <path class="hero-line" opacity=".3" d="M40 94 C 120 88, 196 78, 262 66"/>
+      <g class="hero-foam"><circle cx="368" cy="20" r="4"/><circle cx="382" cy="36" r="2.5"/><circle cx="364" cy="44" r="3"/></g>
+    </svg>
     <div class="hero-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="hero-kicker">École de surf · <span class="nowrap">Saint-Gilles-Croix-de-Vie</span></p>
+    <h1><span>Mojo</span> <span class="outline">Surf</span></h1>
+    <p class="hero-lede">Cours de surf de 2&nbsp;h toute l’année, dès 10&nbsp;ans, débutants et intermédiaires.</p>
+    <a class="btn btn-cta btn-lg" href="#contact">Contacter</a>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="menu-top">
-    <span class="brand">Mojo Surf</span>
+    <span class="brand" translate="no">Mojo Surf</span>
     <button class="menu-close" type="button">Fermer</button>
   </div>
   <nav class="menu-links" aria-label="Sections">
@@ -85,16 +103,21 @@
     <a href="#avis">Avis</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn-cta" href="#contact">Contacter</a>
+  <a class="btn btn-cta btn-lg" href="#contact">Contacter</a>
 </div>
 
 <main id="main">
 
-  <section class="flow" id="a-propos" aria-labelledby="a-propos-title">
-    <div class="inner stack" id="lane">
+  <section class="sec" id="a-propos" aria-labelledby="a-propos-title">
+    <svg class="alg alg-about" aria-hidden="true" focusable="false" viewBox="0 0 120 240">
+      <path class="sw1" opacity=".3" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw2" opacity=".21" transform="translate(44 60) scale(0.74)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw3" opacity=".15" transform="translate(78 110) scale(0.5)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+    </svg>
+    <div class="inner stack">
       <div class="intro reveal">
         <p class="eyebrow">01 · À propos</p>
-        <h2 id="a-propos-title">Progresser vite, sans se faire peur.</h2>
+        <h2 id="a-propos-title">Progresser vite, <span class="outline">sans se faire peur.</span></h2>
         <p class="lede">Moi c’est Stéphane. Je surfe et j’enseigne à Saint-Gilles et aux Dunes depuis 15&nbsp;ans. Je te suis pendant toute la session&nbsp;: je vois ton niveau, tes appuis, et ce qui te bloque encore.</p>
       </div>
       <div class="perks">
@@ -122,13 +145,29 @@
     </div>
   </section>
 
-  <section class="flow" id="cours" aria-labelledby="cours-title">
+  <!-- Houle : rouleau à gauche, du blanc vers le bleu -->
+  <div class="swell swell-to-blue" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" focusable="false">
+      <path d="M0 78 C 90 78, 170 34, 262 26 C 316 22, 352 50, 334 76 C 326 56, 298 52, 280 64 C 268 84, 320 104, 420 96 C 620 80, 760 52, 960 64 C 1140 74, 1290 40, 1440 56 V118 H0 Z"><animate attributeName="d" dur="10s" repeatCount="indefinite" values="M0 78 C 90 78, 170 34, 262 26 C 316 22, 352 50, 334 76 C 326 56, 298 52, 280 64 C 268 84, 320 104, 420 96 C 620 80, 760 52, 960 64 C 1140 74, 1290 40, 1440 56 V118 H0 Z;M 0 78 C 108 81.6 188 46.4 280 40 C 334 36.8 370 59.2 352 80 C 344 64 316 60.8 298 70.4 C 286 86.4 338 102.4 438 96 C 638 83.2 778 60.8 978 70.4 C 1158 78.4 1308 51.2 1440 56 V 118 H 0 Z;M0 78 C 90 78, 170 34, 262 26 C 316 22, 352 50, 334 76 C 326 56, 298 52, 280 64 C 268 84, 320 104, 420 96 C 620 80, 760 52, 960 64 C 1140 74, 1290 40, 1440 56 V118 H0 Z"/></path>
+    </svg>
+  </div>
+
+  <section class="sec sec-blue" id="cours" aria-labelledby="cours-title">
+    <svg class="alg alg-cours" aria-hidden="true" focusable="false" viewBox="0 0 120 240">
+      <path class="sw1" opacity=".22" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw2" opacity=".15" transform="translate(44 60) scale(0.74)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw3" opacity=".11" transform="translate(78 110) scale(0.5)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+    </svg>
     <div class="inner stack">
-      <div class="intro reveal">
-        <p class="eyebrow">02 · Le cours</p>
-        <h2 id="cours-title">Un cours collectif de 2&nbsp;h.</h2>
-        <p class="price"><span data-price>25</span>&nbsp;€ <small>par personne</small></p>
-        <p class="price-dates" data-price-schedule>25&nbsp;€ d’avril à décembre, 20&nbsp;€ de janvier à mars</p>
+      <div class="course-head reveal">
+        <div class="intro">
+          <p class="eyebrow">02 · Le cours</p>
+          <h2 id="cours-title">Un cours collectif <span class="outline">de 2&nbsp;h.</span></h2>
+        </div>
+        <div class="price-block">
+          <p class="price"><span data-price>25</span>&nbsp;€ <small>par personne</small></p>
+          <p class="price-dates" data-price-schedule>25&nbsp;€ d’avril à décembre, 20&nbsp;€ de janvier à mars</p>
+        </div>
       </div>
       <article class="course reveal" aria-label="Le cours collectif">
         <div class="course-main">
@@ -139,7 +178,7 @@
             <li><b>8 personnes</b><span>Au maximum, pour que chacun soit suivi</span></li>
             <li><b>Dès 10 ans</b><span>Enfants et adultes dans le même cours</span></li>
           </ul>
-          <a class="card-link" href="#contact">Contacter pour réserver<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          <a class="card-link" href="#contact">Contacter pour réserver<svg aria-hidden="true" focusable="false" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
         </div>
         <div class="course-gear">
           <h3>Le matériel</h3>
@@ -156,11 +195,18 @@
     </div>
   </section>
 
-  <section class="flow reviews is-empty" id="avis" aria-labelledby="avis-title">
+  <!-- Houle simple, du bleu vers le blanc -->
+  <div class="swell swell-to-white" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" focusable="false">
+      <path d="M0 52 C 180 20, 360 92, 600 70 C 800 52, 900 88, 1080 60 C 1220 38, 1340 80, 1440 58 V118 H0 Z"><animate attributeName="d" dur="12s" repeatCount="indefinite" values="M0 52 C 180 20, 360 92, 600 70 C 800 52, 900 88, 1080 60 C 1220 38, 1340 80, 1440 58 V118 H0 Z;M 0 52 C 198 35.2 378 92.8 618 75.2 C 818 60.8 918 89.6 1098 67.2 C 1238 49.6 1358 83.2 1440 58 V 118 H 0 Z;M0 52 C 180 20, 360 92, 600 70 C 800 52, 900 88, 1080 60 C 1220 38, 1340 80, 1440 58 V118 H0 Z"/></path>
+    </svg>
+  </div>
+
+  <section class="sec reviews is-empty" id="avis" aria-labelledby="avis-title">
     <div class="inner stack">
       <div class="intro">
         <p class="eyebrow">03 · Avis</p>
-        <h2 id="avis-title">Leurs expériences.</h2>
+        <h2 id="avis-title">Leurs <span class="outline">expériences.</span></h2>
       </div>
       <div class="g-card">
         <p class="g-title"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Avis Google</p>
@@ -168,53 +214,70 @@
       </div>
       <div class="reviews-track" id="reviews-track" role="list" aria-label="Avis Google" hidden></div>
       <div class="reviews-nav">
-        <button class="reviews-prev" type="button" aria-label="Avis précédents" aria-controls="reviews-track" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>
+        <button class="reviews-prev" type="button" aria-label="Avis précédents" aria-controls="reviews-track" hidden><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12 4l-6 6 6 6"/></svg></button>
         <a class="reviews-link" href="https://maps.app.goo.gl/wCiQ2QshkwwX46Ug9" target="_blank" rel="noopener">Voir tous les avis sur Google</a>
-        <button class="reviews-next" type="button" aria-label="Avis suivants" aria-controls="reviews-track" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+        <button class="reviews-next" type="button" aria-label="Avis suivants" aria-controls="reviews-track" hidden><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8 4l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
 
-  <section class="flow" id="faq" aria-labelledby="faq-title">
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <svg class="alg alg-faq" aria-hidden="true" focusable="false" viewBox="0 0 120 240">
+      <path class="sw1" opacity=".26" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw2" opacity=".18" transform="translate(44 60) scale(0.74)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+      <path class="sw3" opacity=".13" transform="translate(78 110) scale(0.5)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+    </svg>
     <div class="inner stack">
       <div class="intro reveal">
         <p class="eyebrow">04 · FAQ</p>
-        <h2 id="faq-title">Avant de venir.</h2>
+        <h2 id="faq-title">Avant <span class="outline">de venir.</span></h2>
       </div>
       <div class="faq-list reveal">
         <details>
-          <summary>À partir de quel âge&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <summary>À partir de quel âge&nbsp;?<svg class="plus" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Dès 10 ans. Enfants et adultes suivent le même cours, en petit groupe de 8 personnes maximum.</p>
         </details>
         <details>
-          <summary>Qu’est-ce que j’apporte&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <summary>Qu’est-ce que j’apporte&nbsp;?<svg class="plus" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Ton maillot, une serviette, de l’eau et de la crème solaire. La planche est fournie. La combinaison se loue 5&nbsp;€, les chaussons 3&nbsp;€ et les gants 2&nbsp;€, la cagoule est offerte&nbsp;: demande-les avant le jour de la session.</p>
         </details>
         <details>
-          <summary>Comment je sais où est le rendez-vous&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <summary>Comment je sais où est le rendez-vous&nbsp;?<svg class="plus" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Pendant les vacances scolaires, c’est toujours à la Grande Plage de Saint-Gilles. Le reste de l’année, je choisis le spot selon la houle, le vent et la marée, et je te confirme le lieu la veille.</p>
         </details>
         <details>
-          <summary>Et s’il n’y a pas de vagues&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <summary>Et s’il n’y a pas de vagues&nbsp;?<svg class="plus" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Je ne fais cours que quand les conditions sont bonnes. Si ce n’est pas le cas, on reporte la séance à un autre jour, sans frais.</p>
         </details>
         <details>
-          <summary>Comment réserver&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <summary>Comment réserver&nbsp;?<svg class="plus" aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Appelle-moi au <a href="tel:+33614263642">06&nbsp;14&nbsp;26&nbsp;36&nbsp;42</a> ou écris-moi à <a href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>. On cale ensemble le jour et le spot.</p>
         </details>
       </div>
     </div>
   </section>
 
+  <!-- Houle : rouleau à droite, du blanc vers le bleu nuit -->
+  <div class="swell swell-to-navy" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none" focusable="false">
+      <path d="M0 64 C 200 90, 420 40, 680 62 C 820 74, 930 44, 1040 30 C 1090 26, 1124 50, 1108 74 C 1100 56, 1076 52, 1060 62 C 1050 82, 1100 100, 1190 94 C 1290 86, 1370 70, 1440 76 V118 H0 Z"><animate attributeName="d" dur="14s" repeatCount="indefinite" values="M0 64 C 200 90, 420 40, 680 62 C 820 74, 930 44, 1040 30 C 1090 26, 1124 50, 1108 74 C 1100 56, 1076 52, 1060 62 C 1050 82, 1100 100, 1190 94 C 1290 86, 1370 70, 1440 76 V118 H0 Z;M 0 64 C 218 91.2 438 51.2 698 68.8 C 838 78.4 948 54.4 1058 43.2 C 1108 40 1142 59.2 1126 78.4 C 1118 64 1094 60.8 1078 68.8 C 1068 84.8 1118 99.2 1208 94.4 C 1308 88 1388 75.2 1440 76 V 118 H 0 Z;M0 64 C 200 90, 420 40, 680 62 C 820 74, 930 44, 1040 30 C 1090 26, 1124 50, 1108 74 C 1100 56, 1076 52, 1060 62 C 1050 82, 1100 100, 1190 94 C 1290 86, 1370 70, 1440 76 V118 H0 Z"/></path>
+    </svg>
+  </div>
+
 </main>
 
-<footer class="flow-end" id="contact" aria-labelledby="contact-title">
-  <div class="inner end">
-    <p class="end-title" id="contact-title">On se retrouve à l’eau.</p>
+<footer class="end" id="contact" aria-labelledby="contact-title">
+  <svg class="alg alg-end" aria-hidden="true" focusable="false" viewBox="0 0 120 240">
+    <path class="sw1" opacity=".14" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+    <path class="sw2" opacity=".1" transform="translate(44 60) scale(0.74)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+    <path class="sw3" opacity=".07" transform="translate(78 110) scale(0.5)" d="M20 220 C 0 170, 44 140, 22 96 C 4 60, 40 36, 26 0 C 52 40, 22 66, 40 100 C 60 142, 18 172, 34 220 Z"/>
+  </svg>
+  <div class="inner end-inner">
+    <p class="end-title" id="contact-title">On se retrouve <span class="outline">à l’eau.</span></p>
     <p class="contact-label">Pour réserver, appelle-moi ou écris-moi</p>
     <div class="contact-row">
-      <a class="btn btn-phone" href="tel:+33614263642">06 14 26 36 42</a>
-      <a class="btn btn-mail" href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>
+      <a class="btn btn-phone btn-lg" href="tel:+33614263642">06 14 26 36 42</a>
+      <a class="btn btn-mail btn-lg" href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>
     </div>
     <p class="end-where"><b translate="no">Mojo Surf</b>, école de surf à <span class="nowrap">Saint-Gilles-Croix-de-Vie</span></p>
     <p class="credits">© Mojo Surf · Design <a href="https://louistdesign.me" target="_blank" rel="noopener">Louis, louistdesign.me</a></p>

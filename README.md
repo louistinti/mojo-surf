@@ -4,7 +4,7 @@ Site one-page de Mojo Surf, l'école de surf de Stéphane à Saint-Gilles-Croix-
 
 En ligne : https://louistinti.github.io/mojo-surf/ (GitHub Pages, publié depuis la branche `main`, mis à jour en une minute environ après chaque push).
 
-Design actuel : direction « Fluide » (planche « Variante fluide » de la maquette Claude Design « Site prof de surf »), sable et bleu nuit, Barlow Condensed, avec une vague qui descend la page. Première refonte : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md`.
+Design actuel : direction « Blanc liquide » (planche « Test 3 · Blanc liquide » de la maquette Claude Design « Site prof de surf »). Fond blanc, bleu Mojo et bleu nuit, Barlow Condensed avec une partie des titres en contour. Sur grand écran, une grande vague blanche qui déferle porte le titre et la vidéo se voit dans son creux ; sur téléphone et tablette, la vidéo est en haut et une vague blanche monte du bas. Entre les sections, une houle en SVG qui ondule, et des algues dans les marges à partir de 1180 px. Les deux bascules sont réglées dans `style.css` (1180 px pour l'ouverture, 1024 px pour le menu). Première refonte : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md`.
 
 ## Organisation
 
@@ -12,11 +12,11 @@ Design actuel : direction « Fluide » (planche « Variante fluide » de la maqu
 |---|---|
 | `index.html` | Contenu et structure de la page |
 | `assets/css/style.css` | Design et version mobile |
-| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, force de la vague, avis Google |
+| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, avis Google |
 | `assets/js/pricing.js` | Prix du cours collectif selon la date |
 | `assets/js/hero.js` | Montage vidéo de l'ouverture |
 | `assets/js/reviews.js` | Avis Google en direct |
-| `assets/js/wave.js` | Vague qui descend la page (décor, WebGL avec repli 2D) |
+| `assets/js/motion.js` | Fige la houle entre les sections si le visiteur préfère réduire les animations |
 | `assets/js/main.js` | Branche le tout sur la page |
 | `assets/img/` | Logo et photos du camion |
 | `tests/` | Tests automatiques |
@@ -35,7 +35,7 @@ Puis ouvrir http://localhost:5179/
 npm test
 ```
 
-Les vérifications visuelles (marges, zones cliquables, avis) sont dans `tests/browser/` et se lancent avec `playwright-cli run-code --filename=...` sur la page ouverte.
+Les vérifications visuelles (ordre des sections, marges, zones cliquables, taille et contraste du texte, ouverture lisible sur téléphone, avis) sont dans `tests/browser/` et se lancent avec `playwright-cli run-code --filename=...` sur la page ouverte, après avoir fait défiler jusqu'aux avis. À tester à 1440, 1280, 768 et 375 px de large.
 
 ## Changer les prix
 
