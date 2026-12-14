@@ -4,18 +4,19 @@ Site one-page de Mojo Surf, l'école de surf de Stéphane à Saint-Gilles-Croix-
 
 En ligne : https://louistinti.github.io/mojo-surf/ (GitHub Pages, publié depuis la branche `main`, mis à jour en une minute environ après chaque push).
 
-Conception et maquette : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md` et `docs/superpowers/mockups/2026-10-17-maquette-refonte.html`.
+Design actuel : direction « Fluide » (planche « Variante fluide » de la maquette Claude Design « Site prof de surf »), sable et bleu nuit, Barlow Condensed, avec une vague qui descend la page. Première refonte : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md`.
 
 ## Organisation
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Contenu et structure de la page |
-| `assets/css/style.css` | Design, mode sombre automatique, version mobile |
-| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, avis Google |
+| `assets/css/style.css` | Design et version mobile |
+| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, force de la vague, avis Google |
 | `assets/js/pricing.js` | Prix du cours collectif selon la date |
 | `assets/js/hero.js` | Montage vidéo de l'ouverture |
 | `assets/js/reviews.js` | Avis Google en direct |
+| `assets/js/wave.js` | Vague qui descend la page (décor, WebGL avec repli 2D) |
 | `assets/js/main.js` | Branche le tout sur la page |
 | `assets/img/` | Logo et photos du camion |
 | `tests/` | Tests automatiques |
@@ -34,7 +35,7 @@ Puis ouvrir http://localhost:5179/
 npm test
 ```
 
-Les vérifications visuelles (marges mobiles, contrastes, mode sombre) sont dans `tests/browser/` et se lancent avec `playwright-cli run-code --filename=...` sur la page ouverte.
+Les vérifications visuelles (marges, zones cliquables, avis) sont dans `tests/browser/` et se lancent avec `playwright-cli run-code --filename=...` sur la page ouverte.
 
 ## Changer les prix
 
@@ -77,6 +78,6 @@ Les avis ne sont jamais stockés : la page les demande à Google à chaque visit
 
 ## À faire relire par Stéphane
 
-- La présentation « Mojo Surf, c'est quoi ? ».
+- Les textes de la section « Avantages » et des cartes du cours, réécrits pour le nouveau design à partir de ses infos (8 personnes, 15 ans, spots, tarifs, matériel).
 - Les réponses de la FAQ, en particulier le report de séance sans frais et la confirmation du lieu la veille.
-- Les niveaux décrits dans « Le cours collectif ».
+- Les niveaux décrits dans la section « Le cours ».

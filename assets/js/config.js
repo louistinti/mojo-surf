@@ -13,6 +13,9 @@ export const CONFIG = {
   ],
   heroClipSeconds: 4,
 
+  // Force de la vague qui descend la page : 0 (calme) à 2 (forte houle).
+  houle: 2,
+
   // Avis Google : clé navigateur restreinte au site et identifiant de la fiche (voir README).
   google: {
     apiKey: '',

@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { collectifPrice } from './pricing.js';
 import { startHeroMontage } from './hero.js';
+import { startWave } from './wave.js';
 import { loadReviews, normalizePlace, reviewsMarkup, ratingLabel } from './reviews.js';
 
 document.documentElement.classList.add('js');
@@ -37,6 +38,16 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Montage vidéo de l'ouverture ---------- */
 startHeroMontage(document.getElementById('hero'), CONFIG.heroClips, CONFIG.heroClipSeconds);
+
+/* ---------- Vague qui descend la page ---------- */
+startWave({
+  root: document.querySelector('.page'),
+  canvas: document.querySelector('.river'),
+  hero: document.getElementById('hero'),
+  lane: document.getElementById('lane'),
+  sections: [...document.querySelectorAll('main > .flow')],
+  houle: CONFIG.houle,
+});
 
 /* ---------- Avis Google ---------- */
 async function initReviews() {

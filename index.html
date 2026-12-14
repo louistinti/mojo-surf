@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mojo Surf, cours de surf à Saint-Gilles-Croix-de-Vie toute l’année</title>
 <meta name="description" content="Cours de surf de 2 h à Saint-Gilles-Croix-de-Vie, toute l’année. Débutants et intermédiaires, dès 10 ans, 8 personnes maximum. Avec Stéphane, 15 ans d’expérience.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://louistinti.github.io/mojo-surf/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -13,8 +13,7 @@
 <meta property="og:description" content="Cours de surf de 2 h, dès 10 ans, débutants et intermédiaires. Avec Stéphane, 15 ans d’expérience à Saint-Gilles.">
 <meta property="og:url" content="https://louistinti.github.io/mojo-surf/">
 <meta property="og:image" content="https://louistinti.github.io/mojo-surf/assets/img/truck_boards.jpeg">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141a2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1b2150">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,10 +30,10 @@
   "sameAs": ["https://maps.app.goo.gl/wCiQ2QshkwwX46Ug9"]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231f2a55%27/%3E%3Cpath d=%27M5 19c4 0 4-6 8-6s4 6 8 6 4-6 8-6%27 fill=%27none%27 stroke=%27%23cfeaea%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231b2150%27/%3E%3Cpath d=%27M5 19c4 0 4-6 8-6s4 6 8 6 4-6 8-6%27 fill=%27none%27 stroke=%27%23e6cb98%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/truck_boards.jpeg">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/main.js"></script>
@@ -42,127 +41,132 @@
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
-<header class="nav" id="top">
-  <div class="wrap nav-row">
-    <a class="brand" href="#top" aria-label="Mojo Surf, retour en haut">
-      <img src="assets/img/mojo-logo.png" alt="Mojo Surf" width="1203" height="724">
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#mojo">Mojo Surf</a>
+<div class="page" id="top">
+<canvas class="river" aria-hidden="true"></canvas>
+
+<header class="hero" id="hero">
+  <div class="hero-media">
+    <img class="hero-poster" src="assets/img/truck_boards.jpeg" alt="Le camion Mojo Surf et ses planches en éventail sur un parking de dune" width="1280" height="720" fetchpriority="high">
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#top">Mojo Surf</a>
+    <div class="nav-links">
+      <a href="#avantages">Avantages</a>
       <a href="#cours">Le cours</a>
       <a href="#avis">Avis</a>
       <a href="#faq">FAQ</a>
-    </nav>
+    </div>
     <div class="nav-actions">
       <button class="menu-open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <a class="btn btn-cta" href="#contact">Contacter</a>
     </div>
+  </nav>
+
+  <div class="hero-foot">
+    <div class="hero-title">
+      <p class="hero-kicker">École de surf · <span class="nowrap">Saint-Gilles-Croix-de-Vie</span></p>
+      <h1>Mojo Surf</h1>
+      <p class="hero-lede">Cours de surf de 2&nbsp;h toute l’année, dès 10&nbsp;ans, débutants et intermédiaires.</p>
+    </div>
+    <div class="hero-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="wrap menu-top">
-    <img class="menu-logo" src="assets/img/mojo-logo.png" alt="" width="1203" height="724">
+  <div class="menu-top">
+    <span class="brand">Mojo Surf</span>
     <button class="menu-close" type="button">Fermer</button>
   </div>
-  <nav class="wrap menu-links" aria-label="Sections">
-    <a href="#mojo">Mojo Surf</a>
+  <nav class="menu-links" aria-label="Sections">
+    <a href="#avantages">Avantages</a>
     <a href="#cours">Le cours</a>
     <a href="#avis">Avis</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <div class="wrap menu-foot">
-    <a class="btn btn-cta" href="#contact">Contacter</a>
-  </div>
+  <a class="btn btn-cta" href="#contact">Contacter</a>
 </div>
 
 <main id="main">
 
-  <section class="hero" id="hero" aria-label="Mojo Surf">
-    <div class="hero-media">
-      <img class="hero-poster" src="assets/img/truck_boards.jpeg" alt="Le camion Mojo Surf et ses planches en éventail sur un parking de dune" width="1280" height="720" fetchpriority="high">
-    </div>
-    <div class="hero-veil" aria-hidden="true"></div>
-    <div class="hero-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-content">
-      <h1>Viens surfer à <span class="nowrap">Saint-Gilles</span>, toute l’année.</h1>
-      <p>Cours de surf de 2&nbsp;h pour débutants et intermédiaires, petits et grands.</p>
-      <a class="btn btn-cta" href="#contact">Contacter</a>
-    </div>
-  </section>
-
-  <svg class="wave wave-lagoon" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C40 2 80 2 120 14 S200 26 240 14 S320 2 360 14 S400 20 400 20 V26 H0Z"/></svg>
-  <section class="keys" aria-label="L’essentiel">
-    <div class="wrap keys-grid">
-      <div class="key reveal"><h2>Toute l’année</h2><p>Été comme hiver, dès que les conditions sont bonnes</p></div>
-      <div class="key reveal"><h2>Tous les âges</h2><p>Dès 10 ans, débutants et intermédiaires, 8 personnes maximum</p></div>
-      <div class="key reveal"><h2>Cours de 2&nbsp;h</h2><p>Planche incluse, combinaison en option</p></div>
-    </div>
-  </section>
-
-  <section class="about" id="mojo" aria-labelledby="mojo-title">
-    <div class="wrap about-grid">
-      <div class="about-text reveal">
-        <h2 id="mojo-title">Mojo Surf, c’est quoi&nbsp;?</h2>
-        <p class="lede">Moi c’est Stéphane. Je surfe et j’enseigne à Saint-Gilles et aux Dunes depuis 15 ans. Je ne fais cours que quand les conditions sont bonnes&nbsp;: je choisis le spot et la marée pour que tu progresses vraiment.</p>
-        <ul class="points">
-          <li>Des conseils personnalisés pendant toute la session</li>
-          <li>Pendant les vacances, rendez-vous fixe Grande Plage de Saint-Gilles</li>
-          <li>Le reste de l’année, je peux bouger pour aller chercher les meilleures vagues</li>
-        </ul>
-        <div class="where">
-          <p class="where-label">Mon spot principal</p>
-          <ul class="where-row"><li class="spot spot-main">Saint-Gilles-Croix-de-Vie</li></ul>
-          <p class="where-label">Et parfois, selon les conditions</p>
-          <ul class="where-row">
-            <li class="spot">Les Dunes</li>
-            <li class="spot">Bretignolles</li>
-            <li class="spot">Les Sables-d’Olonne</li>
-            <li class="spot">Saint-Jean-de-Monts</li>
-          </ul>
+  <section class="flow" id="avantages" aria-labelledby="avantages-title">
+    <div class="inner split" id="lane">
+      <div class="intro reveal">
+        <p class="eyebrow">01 · Avantages</p>
+        <h2 id="avantages-title">Progresser vite, sans se faire peur.</h2>
+        <p class="lede">Moi c’est Stéphane. Je surfe et j’enseigne à Saint-Gilles et aux Dunes depuis 15&nbsp;ans. Je te suis pendant toute la session&nbsp;: je vois ton niveau, tes appuis, et ce qui te bloque encore.</p>
+      </div>
+      <div class="perks">
+        <div class="perk reveal">
+          <p class="perk-mark" aria-hidden="true">A</p>
+          <h3>Petits groupes</h3>
+          <p>8 personnes maximum par cours. Chaque vague est regardée, chaque erreur corrigée sur le moment.</p>
+        </div>
+        <div class="perk reveal">
+          <p class="perk-mark" aria-hidden="true">B</p>
+          <h3>Toute l’année</h3>
+          <p>Été comme hiver, dès que les conditions sont bonnes. Enfants dès 10&nbsp;ans et adultes dans le même cours.</p>
+        </div>
+        <div class="perk reveal">
+          <p class="perk-mark" aria-hidden="true">C</p>
+          <h3>Le bon spot, le bon jour</h3>
+          <p>Je choisis le spot selon la houle, le vent et la marée&nbsp;: Saint-Gilles, Les Dunes, Bretignolles, Les Sables-d’Olonne ou Saint-Jean-de-Monts.</p>
+        </div>
+        <div class="perk reveal">
+          <p class="perk-mark" aria-hidden="true">D</p>
+          <h3>15 ans d’expérience</h3>
+          <p>Des conseils personnalisés pendant toute la session. La sécurité d’abord, la technique ensuite.</p>
         </div>
       </div>
-      <img class="about-photo reveal" src="assets/img/truck_board_side.jpeg" alt="Le camion Mojo Surf garé près de la dune, deux planches posées sur la barrière" width="1280" height="720" loading="lazy">
     </div>
   </section>
 
-  <svg class="wave wave-sand" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C40 2 80 2 120 14 S200 26 240 14 S320 2 360 14 S400 20 400 20 V26 H0Z"/></svg>
-  <section class="course" id="cours" aria-labelledby="cours-title">
-    <div class="wrap course-grid">
-      <div class="price-block reveal">
-        <h2 id="cours-title">Le cours collectif</h2>
+  <section class="flow" id="cours" aria-labelledby="cours-title">
+    <div class="inner stack">
+      <div class="intro reveal">
+        <p class="eyebrow">02 · Le cours</p>
+        <h2 id="cours-title">Un cours de 2&nbsp;h, à ton niveau.</h2>
         <p class="price"><span data-price>25</span>&nbsp;€ <small>par personne, 2&nbsp;h</small></p>
         <p class="price-dates" data-price-schedule>25&nbsp;€ d’avril à décembre, 20&nbsp;€ de janvier à mars</p>
-        <p class="lede">Pour découvrir le surf ou progresser, en petit groupe. Je m’adapte au niveau de chacun et je te dis quoi travailler.</p>
       </div>
-      <div class="course-side reveal">
-        <ul class="facts">
-          <li><b>Débutant</b><span>Premiers pas, mousses, apprendre à se lever</span></li>
-          <li><b>Intermédiaire</b><span>Vagues vertes, placement, lecture de vague</span></li>
-          <li><b>8 personnes</b><span>Au maximum, pour que chacun soit suivi</span></li>
-          <li><b>Planche incluse</b><span>Adaptée à ton niveau</span></li>
-        </ul>
-        <p class="gear-label">En option</p>
-        <ul class="gear">
-          <li>Combinaison <b>+5&nbsp;€</b></li>
-          <li>Chaussons <b>+3&nbsp;€</b></li>
-          <li>Gants <b>+2&nbsp;€</b></li>
-          <li>Cagoule <b>offerte</b></li>
-        </ul>
-        <div class="contact" id="contact">
-          <p class="contact-label">Pour réserver, appelle-moi ou écris-moi</p>
-          <div class="contact-row">
-            <a class="btn btn-phone" href="tel:+33614263642">06 14 26 36 42</a>
-            <a class="btn btn-mail" href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Débutant</h3>
+          <p>Premiers pas sur la planche&nbsp;: la sécurité, la rame, et apprendre à se lever dans les mousses.</p>
+          <div class="card-foot">
+            <p class="card-meta">2&nbsp;h · <span data-price>25</span>&nbsp;€</p>
+            <a class="card-link" href="#contact">Contacter pour ce cours<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
           </div>
-        </div>
+        </article>
+        <article class="card reveal">
+          <h3>Intermédiaire</h3>
+          <p>Vagues vertes, placement, lecture de vague. Je te dis quoi travailler pour la suite.</p>
+          <div class="card-foot">
+            <p class="card-meta">2&nbsp;h · <span data-price>25</span>&nbsp;€</p>
+            <a class="card-link" href="#contact">Contacter pour ce cours<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <h3>Le matériel</h3>
+          <p>La planche est incluse, adaptée à ton niveau. Le reste se loue sur place, si tu en as besoin.</p>
+          <ul class="gear">
+            <li>Combinaison <b>+5&nbsp;€</b></li>
+            <li>Chaussons <b>+3&nbsp;€</b></li>
+            <li>Gants <b>+2&nbsp;€</b></li>
+            <li>Cagoule <b>offerte</b></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="reviews is-empty" id="avis" aria-labelledby="avis-title">
-    <div class="wrap">
-      <h2 id="avis-title">Leurs expériences</h2>
+  <section class="flow reviews is-empty" id="avis" aria-labelledby="avis-title">
+    <div class="inner stack">
+      <div class="intro">
+        <p class="eyebrow">03 · Avis</p>
+        <h2 id="avis-title">Leurs expériences.</h2>
+      </div>
       <div class="g-card">
         <p class="g-title"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Avis Google</p>
         <p class="reviews-rating" hidden></p>
@@ -176,25 +180,32 @@
     </div>
   </section>
 
-  <section class="faq" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq-grid">
-      <h2 id="faq-title">Questions</h2>
+  <section class="flow" id="faq" aria-labelledby="faq-title">
+    <div class="inner split">
+      <div class="intro reveal">
+        <p class="eyebrow">04 · FAQ</p>
+        <h2 id="faq-title">Avant de venir.</h2>
+      </div>
       <div class="faq-list reveal">
         <details>
-          <summary>À partir de quel âge&nbsp;?</summary>
+          <summary>À partir de quel âge&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Dès 10 ans. Enfants et adultes suivent le même cours, en petit groupe de 8 personnes maximum.</p>
         </details>
         <details>
-          <summary>Qu’est-ce que j’apporte&nbsp;?</summary>
+          <summary>Qu’est-ce que j’apporte&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Ton maillot, une serviette, de l’eau et de la crème solaire. La planche est fournie. La combinaison se loue 5&nbsp;€, les chaussons 3&nbsp;€ et les gants 2&nbsp;€. La cagoule est offerte.</p>
         </details>
         <details>
-          <summary>Comment je sais où est le rendez-vous&nbsp;?</summary>
+          <summary>Comment je sais où est le rendez-vous&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Pendant les vacances scolaires, c’est toujours à la Grande Plage de Saint-Gilles. Le reste de l’année, je choisis le spot selon la houle, le vent et la marée, et je te confirme le lieu la veille.</p>
         </details>
         <details>
-          <summary>Et s’il n’y a pas de vagues&nbsp;?</summary>
+          <summary>Et s’il n’y a pas de vagues&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
           <p>Je ne fais cours que quand les conditions sont bonnes. Si ce n’est pas le cas, on reporte la séance à un autre jour, sans frais.</p>
+        </details>
+        <details>
+          <summary>Comment réserver&nbsp;?<svg class="plus" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></summary>
+          <p>Appelle-moi au <a href="tel:+33614263642">06&nbsp;14&nbsp;26&nbsp;36&nbsp;42</a> ou écris-moi à <a href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>. On cale ensemble le jour et le spot.</p>
         </details>
       </div>
     </div>
@@ -202,12 +213,19 @@
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-row">
-    <p><b translate="no">Mojo Surf</b>, école de surf à Saint-Gilles-Croix-de-Vie</p>
-    <p class="footer-contacts"><a href="tel:+33614263642">06 14 26 36 42</a><a href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a></p>
+<footer class="flow-end" id="contact" aria-labelledby="contact-title">
+  <div class="inner end">
+    <p class="end-title" id="contact-title">On se retrouve à l’eau.</p>
+    <p class="contact-label">Pour réserver, appelle-moi ou écris-moi</p>
+    <div class="contact-row">
+      <a class="btn btn-phone" href="tel:+33614263642">06 14 26 36 42</a>
+      <a class="btn btn-mail" href="mailto:mojosurf360@gmail.com">mojosurf360@gmail.com</a>
+    </div>
+    <p class="end-where"><b translate="no">Mojo Surf</b>, école de surf à <span class="nowrap">Saint-Gilles-Croix-de-Vie</span></p>
+    <p class="credits">© Mojo Surf · Design <a href="https://louistdesign.me" target="_blank" rel="noopener">Louis, louistdesign.me</a></p>
   </div>
 </footer>
 
+</div>
 </body>
 </html>

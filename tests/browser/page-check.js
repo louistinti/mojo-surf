@@ -4,8 +4,9 @@ async page => {
   return await page.evaluate(() => {
     const issues = [];
     const need = sel => { if (!document.querySelector(sel)) issues.push(`manque ${sel}`); };
-    ['header.nav', 'main', '#hero .hero-media', '#hero .hero-progress', '#mojo', '#cours', '#contact', '#avis .reviews-track',
+    ['#hero nav.nav', 'main', '#hero .hero-media', '#hero .hero-progress', 'canvas.river', '#lane', '#avantages', '#cours', '#contact', '#avis .reviews-track',
      '#avis a.reviews-link', '#faq details', 'footer', '[data-price]', '[data-price-schedule]'].forEach(need);
+    if (document.querySelectorAll('main > .flow').length < 2) issues.push('moins de 2 sections pour la vague');
     const progress = document.querySelectorAll('#hero .hero-progress i').length;
     if (progress !== 4) issues.push(`hero-progress a ${progress} segments au lieu de 4`);
     const ctas = [...document.querySelectorAll('a.btn-cta')].map(a => a.textContent.trim());
@@ -24,14 +25,16 @@ async page => {
     const dates = document.querySelector('.price-dates');
     if (!dates || !/avril/.test(dates.textContent) || !/janvier/.test(dates.textContent)) issues.push('mention des tarifs et dates absente');
     if (!document.querySelector('#avis .g-card .g-logo')) issues.push('en-tête Avis Google absent');
-    if (innerWidth < 600) {
-      const off = [...document.querySelectorAll('.nav .brand, .nav .btn-cta, #hero, .key, #mojo h2, .about-photo, .price-block, .facts, .contact-row, .g-card, .faq-list, footer .wrap > *')]
-        .filter(e => e.getBoundingClientRect().width > 0)
-        .map(e => { const r = e.getBoundingClientRect(); return { e, l: Math.round(r.left), rr: Math.round(innerWidth - r.right) }; })
-        .filter(o => (o.e.matches('.nav .brand') ? o.l !== 16 : o.e.matches('.nav .btn-cta') ? o.rr !== 16 : (o.l !== 16 || o.rr !== 16)))
-        .map(o => `${o.e.className || o.e.tagName} ${o.l}/${o.rr}`);
-      if (off.length) issues.push(`marges mobiles ≠ 16px : ${off.join(' | ')}`);
-    }
+    // Toutes les colonnes de texte partagent la même marge, celle où passe la vague.
+    const side = Math.round(document.getElementById('lane').getBoundingClientRect().left);
+    const off = [...document.querySelectorAll('.nav .brand, main .inner, footer .inner')]
+      .filter(e => e.getBoundingClientRect().width > 0)
+      .map(e => { const r = e.getBoundingClientRect(); return { e, l: Math.round(r.left), rr: Math.round(document.documentElement.clientWidth - r.right) }; })
+      .filter(o => (o.e.matches('.nav .brand') ? o.l !== side : (Math.abs(o.l - side) > 1 || Math.abs(o.rr - side) > 1)))
+      .map(o => `${o.e.className || o.e.tagName} ${o.l}/${o.rr} au lieu de ${side}`);
+    if (innerWidth < 1100 && off.length) issues.push(`marges ≠ ${side}px : ${off.join(' | ')}`);
+    // Le texte ne doit pas passer sous la vague : le couloir garde au moins 28px de marge.
+    if (side < 28) issues.push(`marge latérale ${side}px < 28px`);
     return JSON.stringify({ vw: innerWidth, issues });
   });
 }

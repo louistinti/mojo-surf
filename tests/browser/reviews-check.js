@@ -14,7 +14,7 @@ async page => {
   await page.waitForTimeout(300);
   return await page.evaluate(atTop => {
     const s = document.getElementById('avis'); const r = s.getBoundingClientRect();
-    const navH = document.querySelector('.nav').getBoundingClientRect().height;
+    const navH = 0; // bandeau non collant : la section peut toucher le haut de l'écran
     const issues = [];
     if (!atTop) issues.push('avis chargés avant d’arriver à la section');
     if (s.classList.contains('is-empty')) issues.push('avis non affichés après défilement');
