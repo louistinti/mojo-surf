@@ -39,7 +39,7 @@ Les vérifications visuelles (marges, zones cliquables, avis) sont dans `tests/b
 
 ## Changer les prix
 
-Dans `assets/js/config.js`, bloc `pricing`. Par défaut : 25 € d'avril à décembre, 20 € de janvier à mars. Le prix affiché change tout seul selon la date du jour du visiteur. Les options matériel (combinaison, chaussons, gants, cagoule) sont écrites dans `index.html`, section « Le cours collectif » et FAQ.
+Dans `assets/js/config.js`, bloc `pricing`. Par défaut : 25 € d'avril à décembre, 20 € de janvier à mars. Le prix affiché change tout seul selon la date du jour du visiteur. Les options matériel (combinaison, chaussons, gants, cagoule) sont écrites dans `index.html`, section « Le cours » et FAQ.
 
 ## Remplacer les vidéos de l'ouverture
 
@@ -62,7 +62,7 @@ Un seul montage de 16 secondes fonctionne aussi : mettre une seule ligne dans `h
 
 ## Activer les vrais avis Google
 
-Sans clé, la section « Leurs expériences » affiche seulement le bouton « Voir tous les avis sur Google ». Pour afficher le carrousel des vrais avis :
+Sans clé, la section « Leurs expériences » affiche une sélection fixe de vrais avis, copiée depuis la fiche Google en décembre 2026 (`google.fallback` dans `config.js` : note, nombre d'avis et textes, à mettre à jour à la main). Pour afficher les avis en direct à la place :
 
 1. **Créer un projet** sur https://console.cloud.google.com/ (un compte de facturation est demandé par Google, l'usage de ce site reste dans le quota gratuit).
 2. **Activer deux API** dans « API et services » : *Maps JavaScript API* et *Places API (New)*.
@@ -74,10 +74,10 @@ Sans clé, la section « Leurs expériences » affiche seulement le bouton « Vo
 6. **Trouver l'identifiant de la fiche** (Place ID) avec https://developers.google.com/maps/documentation/places/web-service/place-id : chercher « Mojo Surf Saint-Gilles-Croix-de-Vie » et vérifier que le point est bien au 46.68974, -1.93832 (au sud du port, près de la Grande Plage). L'identifiant ressemble à `ChIJ…`.
 7. **Renseigner** `apiKey` et `placeId` dans `config.js`, bloc `google`, puis pousser sur `main`.
 
-Les avis ne sont jamais stockés : la page les demande à Google à chaque visite, comme l'exigent les règles de Google. L'API renvoie au maximum 5 avis. Le lien de la fiche (`mapsUrl`) est déjà renseigné.
+Les avis en direct ne sont jamais stockés : la page les demande à Google à chaque visite, comme l'exigent les règles de Google. L'API renvoie au maximum 5 avis. Le lien de la fiche (`mapsUrl`) est déjà renseigné.
 
 ## À faire relire par Stéphane
 
-- Les textes de la section « Avantages » et des cartes du cours, réécrits pour le nouveau design à partir de ses infos (8 personnes, 15 ans, spots, tarifs, matériel).
+- Les textes de la section « À propos » et de la carte du cours, réécrits pour le nouveau design à partir de ses infos (8 personnes, 15 ans, spots, tarifs, matériel).
 - Les réponses de la FAQ, en particulier le report de séance sans frais et la confirmation du lieu la veille.
 - Les niveaux décrits dans la section « Le cours ».

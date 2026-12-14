@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizePlace, reviewsMarkup, ratingLabel, loadReviews } from '../assets/js/reviews.js';
+import { normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel, loadReviews } from '../assets/js/reviews.js';
+import { CONFIG } from '../assets/js/config.js';
 
 const review = (over = {}) => ({
   rating: 5,
@@ -78,4 +79,21 @@ test('« Lire la suite » dit de quel avis il s’agit pour les lecteurs d’éc
 test('sans clé ni identifiant, aucun appel et null', async () => {
   assert.equal(await loadReviews({ apiKey: '', placeId: 'x' }), null);
   assert.equal(await loadReviews({ apiKey: 'k', placeId: '' }), null);
+});
+
+test('sans clé, les avis de secours de config.js sont au format attendu et pointent vers la fiche', () => {
+  const data = fallbackReviews(CONFIG.google);
+  assert.ok(data, 'sélection de secours absente');
+  assert.equal(data.url, CONFIG.google.mapsUrl);
+  assert.ok(data.reviews.length >= 3);
+  data.reviews.forEach(r => {
+    assert.ok(r.author && r.text.length > 40, `avis incomplet : ${r.author}`);
+    assert.ok(r.stars >= 1 && r.stars <= 5);
+  });
+  assert.match(reviewsMarkup(data), /class="review-more" href="https:\/\/maps\.app\.goo\.gl\//);
+});
+
+test('sélection de secours vide ou absente : null', () => {
+  assert.equal(fallbackReviews({}), null);
+  assert.equal(fallbackReviews({ fallback: { rating: 5, reviews: [] } }), null);
 });

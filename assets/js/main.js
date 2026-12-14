@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { collectifPrice } from './pricing.js';
 import { startHeroMontage } from './hero.js';
 import { startWave } from './wave.js';
-import { loadReviews, normalizePlace, reviewsMarkup, ratingLabel } from './reviews.js';
+import { loadReviews, normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel } from './reviews.js';
 
 document.documentElement.classList.add('js');
 
@@ -56,7 +56,8 @@ async function initReviews() {
   link.href = CONFIG.google.mapsUrl;
   // Données simulées pour les tests en local uniquement.
   const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const data = isLocal && window.__mockPlace ? normalizePlace(window.__mockPlace) : await loadReviews(CONFIG.google);
+  const live = isLocal && window.__mockPlace ? normalizePlace(window.__mockPlace) : await loadReviews(CONFIG.google);
+  const data = live && live.reviews.length ? live : fallbackReviews(CONFIG.google);
   if (!data || !data.reviews.length) return; // la section garde le titre et le bouton vers Google
 
   const track = section.querySelector('.reviews-track');
