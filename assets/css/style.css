@@ -92,9 +92,11 @@ h3 { line-height: 1.1; }
 
 .hero-stage { position: relative; height: clamp(300px, 56svh, 580px); }
 .hero-media, .hero-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-media { background: var(--blue); }
+.hero-media { isolation: isolate; background: var(--blue); }
 .hero-video { opacity: 0; transition: opacity .6s ease; }
-.hero-video.is-active { opacity: 1; }
+/* Le clip précédent reste plein sous le nouveau pendant le fondu, sinon la photo se voit au travers */
+.hero-video.is-under { opacity: 1; z-index: 1; transition: none; }
+.hero-video.is-active { opacity: 1; z-index: 2; }
 .hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(27, 33, 80, .45) 0%, rgba(27, 33, 80, 0) 30%); }
 .hero-foam { fill: var(--white); }
 .hero-line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
