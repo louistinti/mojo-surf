@@ -11,6 +11,12 @@ const p = collectifPrice(new Date());
 document.querySelectorAll('[data-price]').forEach(el => { el.textContent = p.price; });
 document.querySelectorAll('[data-price-schedule]').forEach(el => { el.textContent = p.schedule; });
 
+/* ---------- Bandeau collant : fond blanc et ombre dès que la page défile ---------- */
+const nav = document.querySelector('.nav');
+const stick = () => nav.classList.toggle('is-stuck', window.scrollY > 8);
+window.addEventListener('scroll', stick, { passive: true });
+stick();
+
 /* ---------- Menu mobile ---------- */
 const menu = document.getElementById('menu');
 const openBtn = document.querySelector('.menu-open');

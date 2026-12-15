@@ -24,6 +24,7 @@
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   /* Marge latérale, élargie si l'encoche du téléphone l'exige (viewport-fit=cover) */
   --side: max(clamp(20px, 6vw, 96px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --nav-h: 68px;          /* bandeau collant, 76px sur grand écran */
   /* Espacements */
   --s-1: 8px;
   --s-2: 16px;
@@ -49,7 +50,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--white); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; background: var(--white); }
 body { margin: 0; background: var(--white); color: var(--navy); font: 500 var(--fs-body)/1.6 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(86, 124, 189, .18); }
 img, svg { display: block; max-width: 100%; }
 p { margin: 0; text-wrap: pretty; }
@@ -90,7 +91,9 @@ h3 { line-height: 1.1; }
    Grand écran (1180 px et plus) : vidéo plein cadre, la forme blanche à gauche porte le titre. */
 .hero { position: relative; display: flex; flex-direction: column; background: var(--white); color: var(--navy); overflow: hidden; }
 
-.nav { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px 32px; padding: 12px var(--side); }
+/* Collant : reste en haut pendant tout le défilement */
+.nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px 32px; height: var(--nav-h); padding: 0 var(--side); background: var(--white); transition: padding .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.nav.is-stuck { box-shadow: 0 1px 2px rgba(35, 38, 76, .08), 0 6px 20px rgba(35, 38, 76, .12); }
 .brand { display: flex; align-items: center; min-height: 44px; color: var(--navy); font: 600 22px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
 .nav-links { display: none; gap: 8px 32px; margin-left: auto; }
 .nav-links a { display: flex; align-items: center; min-height: 44px; color: var(--navy); font-size: 15px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -145,13 +148,17 @@ h3 { line-height: 1.1; }
 }
 
 @media (min-width: 1180px) {
-  .hero { min-height: max(760px, 100svh); justify-content: space-between; padding-bottom: clamp(96px, 12vh, 140px); }
+  :root { --nav-h: 76px; }
+  .hero { min-height: max(760px, 100svh); justify-content: flex-end; padding-bottom: clamp(96px, 12vh, 140px); }
   .hero-stage { position: absolute; inset: 0; height: auto; }
   .hero-shape { display: block; position: absolute; inset: 0; width: 100%; height: calc(100% + 1px); pointer-events: none; }
   .hero-swell { display: none; }
-  .nav { padding: 28px var(--side) 0; }
+  /* Posé sur la vidéo en haut de page, sans fond ; barre blanche dès qu'on défile */
+  .nav { margin-bottom: calc(-1 * var(--nav-h)); }
+  .nav:not(.is-stuck) { padding-top: 28px; background: transparent; }
+  .nav.is-stuck .nav-links { box-shadow: none; }
   /* Les liens flottent dans une bulle d'écume : lisibles sur la vidéo comme sur la lèvre blanche */
-  .nav-links { padding: 2px 28px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(35, 38, 76, .08), 0 8px 24px rgba(35, 38, 76, .16); }
+  .nav-links { padding: 2px 28px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(35, 38, 76, .08), 0 8px 24px rgba(35, 38, 76, .16); transition: box-shadow .25s ease; }
   .hero-progress { top: auto; left: auto; right: var(--side); bottom: 26vw; }
   /* Le titre reste sur le blanc : la vague commence à 34 % de la largeur */
   .hero-copy { max-width: calc(34vw - 16px); padding: 0 0 0 var(--side); }

@@ -5,7 +5,7 @@ async page => {
   return await page.evaluate(() => {
     const issues = [];
     const need = sel => { if (!document.querySelector(sel)) issues.push(`manque ${sel}`); };
-    ['#hero nav.nav', 'main', '#hero .hero-media', '#hero .hero-progress', '#hero .hero-shape', '#hero .hero-swell', '#a-propos', '#cours', '#contact',
+    ['.page > nav.nav', 'main', '#hero .hero-media', '#hero .hero-progress', '#hero .hero-shape', '#hero .hero-swell', '#a-propos', '#cours', '#contact',
      '#avis .reviews-track', '#avis a.reviews-link', '#faq details', 'footer', '[data-price]', '[data-price-schedule]',
      'a[href="tel:+33614263642"]', 'a[href="mailto:mojosurf360@gmail.com"]', '.swell svg animate'].forEach(need);
     if (document.querySelector('canvas.river')) issues.push('ancienne vague canvas.river encore présente');
@@ -81,10 +81,14 @@ async page => {
       }).filter(Boolean);
     if (lowContrast.length) issues.push(`contraste insuffisant : ${lowContrast.join(' | ')}`);
     // Bandeau lisible : sous 1180 px il est posé sur le blanc, en bleu nuit ; la grande forme blanche est masquée.
+    // Page défilée : le bandeau et son bouton restent en haut, au-dessus du contenu.
+    const cta = document.querySelector('.nav .btn-cta').getBoundingClientRect(), hit = document.elementFromPoint(cta.left + cta.width / 2, cta.top + cta.height / 2);
+    if (Math.abs(document.querySelector('.nav').getBoundingClientRect().top) > 1 || !hit || !hit.closest('.nav .btn-cta')) issues.push('bandeau non collant');
+    if (scrollY > 8 && getComputedStyle(document.querySelector('.nav')).backgroundColor !== 'rgb(255, 255, 255)') issues.push('bandeau sans fond blanc après défilement');
     if (innerWidth < 1180) {
       if (getComputedStyle(document.querySelector('.hero-shape')).display !== 'none') issues.push('forme blanche du grand écran visible sur petit écran');
-      const navR = document.querySelector('#hero .nav').getBoundingClientRect(), stageR = document.querySelector('.hero-stage').getBoundingClientRect();
-      if (navR.bottom > stageR.top + 1) issues.push('bandeau posé sur la vidéo en petit écran');
+      const stageR = document.querySelector('.hero-stage').getBoundingClientRect();
+      if (document.querySelector('.nav').offsetHeight > stageR.top + scrollY + 1) issues.push('bandeau posé sur la vidéo en petit écran');
       if (stageR.height < 260) issues.push(`vidéo trop basse en petit écran : ${Math.round(stageR.height)}px`);
     } else {
       // En grand écran, le titre reste sur le blanc, à gauche du creux de la vague (34 % de la largeur).
