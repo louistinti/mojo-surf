@@ -32,6 +32,17 @@ async page => {
     if (/\b(nous|notre|nos)\b/i.test(text)) issues.push('« nous / notre / nos » présent');
     if (/[—–]/.test(text)) issues.push('tiret cadratin ou demi-cadratin présent');
     if (document.documentElement.scrollWidth > document.documentElement.clientWidth) issues.push(`débordement horizontal ${document.documentElement.scrollWidth}px`);
+    // Les sections coupent ce qui dépasse (overflow clip) : un texte peut sortir de l'écran sans débordement de page.
+    const range = document.createRange();
+    const cut = [...document.querySelectorAll('header *, main *, footer *')]
+      .filter(e => e.getClientRects().length && !e.closest('.reviews-track, [aria-hidden="true"]') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(e => { range.selectNodeContents(e); const r = range.getBoundingClientRect(); return r.right > document.documentElement.clientWidth - 8 || r.left < 8; })
+      .map(e => e.textContent.trim().slice(0, 24));
+    if (cut.length) issues.push(`texte coupé au bord : ${cut.join(' | ')}`);
+    // Le titre et l'intro d'À propos ne touchent pas la photo.
+    const photo = document.querySelector('.about-photo').getBoundingClientRect();
+    const near = [...document.querySelectorAll('#a-propos h2, #a-propos .lede, #a-propos .perk h3')].filter(e => { range.selectNodeContents(e); const r = range.getBoundingClientRect(); return r.right > photo.left + 4 && r.left < photo.right && r.bottom > photo.top && r.top < photo.bottom; }).map(e => e.textContent.slice(0, 20));
+    if (near.length) issues.push(`texte sur la photo : ${near.join(' | ')}`);
     const small = [...document.querySelectorAll('a, button, summary')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44 && getComputedStyle(e).visibility !== 'hidden'; })
       .map(e => `${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24)} ${Math.round(e.getBoundingClientRect().height)}px`);
     if (small.length) issues.push(`zones < 44px : ${small.join(' | ')}`);

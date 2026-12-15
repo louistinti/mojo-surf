@@ -16,6 +16,7 @@ Design actuel : direction « Blanc liquide » (planche « Test 3 · Blanc liquid
 | `assets/js/pricing.js` | Prix du cours collectif selon la date |
 | `assets/js/hero.js` | Montage vidéo de l'ouverture |
 | `assets/js/reviews.js` | Avis Google en direct |
+| `scripts/vagues.mjs` | Dessin des vagues, de l'écume et du contour de la photo. Après une retouche : `node scripts/vagues.mjs` réécrit `index.html` |
 | `assets/js/motion.js` | Fige la houle entre les sections si le visiteur préfère réduire les animations |
 | `assets/js/main.js` | Branche le tout sur la page |
 | `assets/img/` | Logo et photos du camion |
