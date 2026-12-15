@@ -4,7 +4,7 @@ Site one-page de Mojo Surf, l'école de surf de Stéphane à Saint-Gilles-Croix-
 
 En ligne : https://louistinti.github.io/mojo-surf/ (GitHub Pages, publié depuis la branche `main`, mis à jour en une minute environ après chaque push).
 
-Design actuel : direction « Fluide » (planche « Variante fluide » de la maquette Claude Design « Site prof de surf »), sable et bleu nuit, Barlow Condensed, avec une vague qui descend la page. Première refonte : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md`.
+Design actuel : planche « Page d'accueil » de la maquette Claude Design « Site prof de surf ». Fond sable, texte bleu marine, Barlow Condensed ; la mer occupe la droite de la page et le sommaire flotte dedans sur grand écran (à partir de 1280 px). La mer est une bande d'environ 260 px au bord droit, le texte prend toute la place à gauche et s'arrête à environ 100 px de l'eau. Autour du sommaire, l'eau se calme pour que le texte blanc reste lisible. Sous 1280 px, le sommaire passe au-dessus du texte et la mer se réduit à ce qui reste à droite, puis disparaît sur tablette et téléphone. Couleurs Mojo : mer `#3f62a8`, boutons `#8a1c2e` (le bordeaux du camion). Angles arrondis selon la taille de l'élément et de l'écran : `--r-s`, `--r-m` et `--r-l` en haut de `style.css`. Première refonte : `docs/superpowers/specs/2026-10-17-mojo-surf-refonte-design.md`.
 
 ## Organisation
 
@@ -12,11 +12,12 @@ Design actuel : direction « Fluide » (planche « Variante fluide » de la maqu
 |---|---|
 | `index.html` | Contenu et structure de la page |
 | `assets/css/style.css` | Design et version mobile |
-| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, force de la vague, avis Google |
+| `assets/js/config.js` | **Le seul fichier à modifier à la main** : prix, vidéos, force de la mer (`houle`, de 0 à 2), avis Google |
 | `assets/js/pricing.js` | Prix du cours collectif selon la date |
 | `assets/js/hero.js` | Montage vidéo de l'ouverture |
 | `assets/js/reviews.js` | Avis Google en direct |
-| `assets/js/wave.js` | Vague qui descend la page (décor, WebGL avec repli 2D) |
+| `assets/js/shore.js` | La mer à droite de la page : avance et recule au défilement, s'écarte du curseur (décor) |
+| `assets/js/shore-gl.js` | Dessin de la mer par la carte graphique, à la résolution de l'écran ; festons, dentelle d'écume, sable mouillé, rides et crêtes, d'après des vidéos de plage vues du ciel. Sans WebGL, `shore.js` dessine une version 2D plus simple |
 | `assets/js/main.js` | Branche le tout sur la page |
 | `assets/img/` | Logo et photos du camion |
 | `tests/` | Tests automatiques |
@@ -39,7 +40,7 @@ Les vérifications visuelles (marges, zones cliquables, avis) sont dans `tests/b
 
 ## Changer les prix
 
-Dans `assets/js/config.js`, bloc `pricing`. Par défaut : 25 € d'avril à décembre, 20 € de janvier à mars. Le prix affiché change tout seul selon la date du jour du visiteur. Les options matériel (combinaison, chaussons, gants, cagoule) sont écrites dans `index.html`, section « Le cours collectif » et FAQ.
+Dans `assets/js/config.js`, bloc `pricing`. Par défaut : 25 € d'avril à décembre, 20 € de janvier à mars. Le prix affiché change tout seul selon la date du jour du visiteur. Les options matériel (combinaison, chaussons, gants, cagoule) sont écrites dans `index.html`, section « Le cours » et FAQ.
 
 ## Remplacer les vidéos de l'ouverture
 
@@ -62,7 +63,7 @@ Un seul montage de 16 secondes fonctionne aussi : mettre une seule ligne dans `h
 
 ## Activer les vrais avis Google
 
-Sans clé, la section « Leurs expériences » affiche seulement le bouton « Voir tous les avis sur Google ». Pour afficher le carrousel des vrais avis :
+Sans clé, la section « Leurs expériences » affiche une sélection fixe de vrais avis, copiée depuis la fiche Google en décembre 2026 (`google.fallback` dans `config.js` : note, nombre d'avis et textes, à mettre à jour à la main). Pour afficher les avis en direct à la place :
 
 1. **Créer un projet** sur https://console.cloud.google.com/ (un compte de facturation est demandé par Google, l'usage de ce site reste dans le quota gratuit).
 2. **Activer deux API** dans « API et services » : *Maps JavaScript API* et *Places API (New)*.
@@ -74,10 +75,10 @@ Sans clé, la section « Leurs expériences » affiche seulement le bouton « Vo
 6. **Trouver l'identifiant de la fiche** (Place ID) avec https://developers.google.com/maps/documentation/places/web-service/place-id : chercher « Mojo Surf Saint-Gilles-Croix-de-Vie » et vérifier que le point est bien au 46.68974, -1.93832 (au sud du port, près de la Grande Plage). L'identifiant ressemble à `ChIJ…`.
 7. **Renseigner** `apiKey` et `placeId` dans `config.js`, bloc `google`, puis pousser sur `main`.
 
-Les avis ne sont jamais stockés : la page les demande à Google à chaque visite, comme l'exigent les règles de Google. L'API renvoie au maximum 5 avis. Le lien de la fiche (`mapsUrl`) est déjà renseigné.
+Les avis en direct ne sont jamais stockés : la page les demande à Google à chaque visite, comme l'exigent les règles de Google. L'API renvoie au maximum 5 avis. Le lien de la fiche (`mapsUrl`) est déjà renseigné.
 
 ## À faire relire par Stéphane
 
-- Les textes de la section « Avantages » et des cartes du cours, réécrits pour le nouveau design à partir de ses infos (8 personnes, 15 ans, spots, tarifs, matériel).
+- Les textes de la section « À propos » et de la carte du cours, réécrits pour le nouveau design à partir de ses infos (8 personnes, 15 ans, spots, tarifs, matériel).
 - Les réponses de la FAQ, en particulier le report de séance sans frais et la confirmation du lieu la veille.
 - Les niveaux décrits dans la section « Le cours ».

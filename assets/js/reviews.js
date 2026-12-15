@@ -1,4 +1,5 @@
-// Avis Google : récupérés en direct à chaque visite (rien n'est stocké, conformément aux règles Google).
+// Avis Google : récupérés en direct à chaque visite quand une clé est renseignée,
+// sinon une sélection fixe copiée depuis la fiche (config.js, google.fallback).
 
 /** Met une fiche Google (classe Place de la Maps JS API) dans un format simple. Null si pas de note. */
 export function normalizePlace(place) {
@@ -16,6 +17,17 @@ export function normalizePlace(place) {
       when: r.relativePublishTimeDescription || '',
     }));
   return { rating: place.rating, count: place.userRatingCount || 0, url: place.googleMapsURI || '', reviews };
+}
+
+/** Sélection fixe d'avis (config.js) au même format que normalizePlace. Null si vide. */
+export function fallbackReviews({ fallback, mapsUrl } = {}) {
+  if (!fallback || typeof fallback.rating !== 'number' || !fallback.reviews?.length) return null;
+  return {
+    rating: fallback.rating,
+    count: fallback.count || fallback.reviews.length,
+    url: mapsUrl || '',
+    reviews: fallback.reviews.map(r => ({ author: r.author, authorUrl: r.authorUrl || '', photo: r.photo || '', stars: r.stars, text: r.text, link: r.link || '', when: r.when || '' })),
+  };
 }
 
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

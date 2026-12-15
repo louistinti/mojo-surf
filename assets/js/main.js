@@ -1,8 +1,8 @@
 import { CONFIG } from './config.js';
 import { collectifPrice } from './pricing.js';
 import { startHeroMontage } from './hero.js';
-import { startWave } from './wave.js';
-import { loadReviews, normalizePlace, reviewsMarkup, ratingLabel } from './reviews.js';
+import { startShore } from './shore.js';
+import { loadReviews, normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel } from './reviews.js';
 
 document.documentElement.classList.add('js');
 
@@ -11,41 +11,17 @@ const p = collectifPrice(new Date());
 document.querySelectorAll('[data-price]').forEach(el => { el.textContent = p.price; });
 document.querySelectorAll('[data-price-schedule]').forEach(el => { el.textContent = p.schedule; });
 
-/* ---------- Menu mobile ---------- */
-const menu = document.getElementById('menu');
-const openBtn = document.querySelector('.menu-open');
-const closeBtn = menu.querySelector('.menu-close');
-
-function setMenu(open) {
-  menu.hidden = !open;
-  openBtn.setAttribute('aria-expanded', String(open));
-  document.body.style.overflow = open ? 'hidden' : '';
-  (open ? closeBtn : openBtn).focus();
-}
-openBtn.addEventListener('click', () => setMenu(true));
-closeBtn.addEventListener('click', () => setMenu(false));
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', e => {
-  if (menu.hidden) return;
-  if (e.key === 'Escape') setMenu(false);
-  if (e.key === 'Tab') {
-    const items = menu.querySelectorAll('a, button');
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-
 /* ---------- Montage vidéo de l'ouverture ---------- */
 startHeroMontage(document.getElementById('hero'), CONFIG.heroClips, CONFIG.heroClipSeconds);
 
-/* ---------- Vague qui descend la page ---------- */
-startWave({
+/* ---------- La mer à droite de la page ---------- */
+startShore({
   root: document.querySelector('.page'),
-  canvas: document.querySelector('.river'),
+  canvas: document.querySelector('.shore'),
   hero: document.getElementById('hero'),
   lane: document.getElementById('lane'),
-  sections: [...document.querySelectorAll('main > .flow')],
+  side: document.getElementById('side'),
+  blocks: [...document.querySelectorAll('#lane .block')],
   houle: CONFIG.houle,
 });
 
@@ -56,7 +32,8 @@ async function initReviews() {
   link.href = CONFIG.google.mapsUrl;
   // Données simulées pour les tests en local uniquement.
   const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const data = isLocal && window.__mockPlace ? normalizePlace(window.__mockPlace) : await loadReviews(CONFIG.google);
+  const live = isLocal && window.__mockPlace ? normalizePlace(window.__mockPlace) : await loadReviews(CONFIG.google);
+  const data = live && live.reviews.length ? live : fallbackReviews(CONFIG.google);
   if (!data || !data.reviews.length) return; // la section garde le titre et le bouton vers Google
 
   const track = section.querySelector('.reviews-track');

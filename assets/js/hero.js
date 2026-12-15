@@ -9,8 +9,22 @@ export function canPlayMontage({ count, reducedMotion, saveData }) {
 }
 
 /**
+ * Passe `next` au premier plan. Le clip précédent reste plein juste dessous pendant le fondu :
+ * si les deux étaient à moitié transparents, la photo d'attente se verrait au travers.
+ */
+export function bringForward(videos, next) {
+  const prev = videos.find(v => v !== next && v.classList.contains('is-active')) || null;
+  videos.forEach(v => {
+    v.classList.toggle('is-under', v === prev);
+    v.classList.toggle('is-active', v === next);
+  });
+  return prev;
+}
+
+/**
  * Montage en boucle de l'ouverture : fondu entre les clips toutes les `seconds` secondes,
- * barre de progression en 4 segments. Si quoi que ce soit échoue, la photo reste affichée.
+ * barre de progression en 4 segments. Un clip n'apparaît qu'une fois prêt ; en attendant, le précédent continue.
+ * La photo ne sert qu'avant le premier clip, ou si rien ne peut être lu.
  */
 export function startHeroMontage(root, clips, seconds) {
   if (!root) return;
@@ -45,6 +59,7 @@ export function startHeroMontage(root, clips, seconds) {
   let index = 0;
   let timer = null;
   let started = false;
+  let turn = 0; // numéro du dernier changement demandé : un clip prêt trop tard est ignoré
 
   const paint = () => {
     root.style.setProperty('--clip-duration', `${seconds}s`);
@@ -56,22 +71,36 @@ export function startHeroMontage(root, clips, seconds) {
     if (current) { void current.offsetWidth; current.classList.add('run'); }
   };
 
-  const show = i => {
+  // Lance le clip puis, seulement quand il a des images à montrer, le passe devant.
+  const show = async i => {
+    const mine = ++turn;
     const v = single ? videos[0] : videos[i];
-    if (!single) {
-      v.currentTime = 0;
-      videos.forEach(other => other.classList.toggle('is-active', other === v));
-      videos.forEach(other => { if (other !== v) setTimeout(() => other.pause(), 700); });
-    }
-    return v.play();
+    if (!single) v.currentTime = 0;
+    let wait;
+    // Le premier clip prend le temps qu'il faut (la photo est là) ; ensuite, un clip trop lent est sauté.
+    const late = new Promise((_, no) => { if (started) wait = setTimeout(() => no(new Error('clip trop lent')), 5000); });
+    try { await Promise.race([v.play(), late]); } finally { clearTimeout(wait); }
+    if (mine !== turn) return false;
+    if (single) { v.classList.add('is-active'); return true; }
+    bringForward(videos, v);
+    // Une fois le fondu fini, les autres clips s'arrêtent et le suivant se charge.
+    setTimeout(() => {
+      if (mine !== turn && !v.classList.contains('is-active')) return;
+      videos.forEach(other => { if (other !== v) { other.classList.remove('is-under'); if (mine === turn) other.pause(); } });
+      videos[(i + 1) % videos.length].preload = 'auto';
+    }, 700);
+    return true;
   };
 
   const schedule = () => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      index = (index + 1) % steps;
-      paint();
-      if (!single) show(index).catch(() => {});
+    timer = setTimeout(async () => {
+      const next = (index + 1) % steps;
+      let ok = true;
+      if (!single) ok = await show(next).catch(() => null);
+      if (ok === false) return; // un changement plus récent a pris la main
+      index = next;
+      if (ok) paint();
       schedule();
     }, seconds * 1000);
   };
@@ -82,10 +111,9 @@ export function startHeroMontage(root, clips, seconds) {
     root.classList.remove('is-playing');
   };
 
-  videos[0].addEventListener('error', abort, { once: true });
+  videos[0].addEventListener('error', () => { if (!started) abort(); }, { once: true });
   show(0).then(() => {
     started = true;
-    videos[0].classList.add('is-active');
     root.classList.add('is-playing');
     paint();
     schedule();
@@ -94,6 +122,7 @@ export function startHeroMontage(root, clips, seconds) {
   document.addEventListener('visibilitychange', () => {
     if (!started) return;
     if (document.hidden) {
+      turn++;
       clearTimeout(timer);
       videos.forEach(v => v.pause());
     } else {
