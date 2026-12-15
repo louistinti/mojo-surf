@@ -87,9 +87,13 @@ async page => {
       if (navR.bottom > stageR.top + 1) issues.push('bandeau posé sur la vidéo en petit écran');
       if (stageR.height < 260) issues.push(`vidéo trop basse en petit écran : ${Math.round(stageR.height)}px`);
     } else {
-      // En grand écran, le titre reste sur le blanc, à gauche du creux de la vague (39,5 % de la largeur).
+      // En grand écran, le titre reste sur le blanc, à gauche du creux de la vague (34 % de la largeur).
       const right = Math.max(...[...document.querySelectorAll('.hero-copy > *')].map(e => e.getBoundingClientRect().right));
-      if (right > innerWidth * 0.395) issues.push(`titre du hero sur la vidéo : bord droit à ${Math.round(right)}px`);
+      if (right > innerWidth * 0.34) issues.push(`titre du hero sur la vidéo : bord droit à ${Math.round(right)}px`);
+      // Le creux de la vague se ferme avant le bas de l'ouverture : la dernière ligne est toute blanche.
+      const foam = document.querySelector('.hero-shape .hero-foam'), m = foam.getScreenCTM().inverse(), bottom = document.getElementById('hero').getBoundingClientRect().bottom - 3;
+      const open = Array.from({ length: 60 }, (_, i) => (i + .5) / 60 * innerWidth).filter(x => !foam.isPointInFill(new DOMPoint(x, bottom).matrixTransform(m)));
+      if (open.length) issues.push(`vague coupée en bas de l'ouverture, de ${Math.round(open[0])} à ${Math.round(open.at(-1))}px`);
     }
     if (document.querySelector('#avis [aria-live]')) issues.push('aria-live dans les avis');
     const dates = document.querySelector('.price-dates');

@@ -1,17 +1,23 @@
-/* Mojo Surf, direction « Blanc liquide » : blanc, bleu Mojo, bleu nuit, rouge pour l'action.
+/* Mojo Surf, direction « Blanc liquide » aux couleurs du logo (assets/img/mojo-logo.png) et du camion.
    Barlow Condensed en titres (une partie en contour), Barlow 500 en texte.
    Entre les sections, une houle en SVG qui ondule ; des algues dans les marges sur grand écran. */
 :root {
   --white: #ffffff;
-  --blue: #3f62a8;        /* titres, section du cours : 6 : 1 avec le blanc */
-  --navy: #1b2150;        /* texte, pied de page */
-  --ink: #454b6b;         /* texte secondaire : 8,5 : 1 sur blanc */
-  --mist: #eef2fa;        /* cartes sur fond blanc */
-  --on-navy-soft: #d5d9ee;
-  --accent: #c4283a;      /* bordeaux de la charte : #8a1c2e */
-  --accent-hover: #a51f30;
-  --line: rgba(27, 33, 80, .22);
-  --line-strong: rgba(27, 33, 80, .34);
+  /* Relevées sur le logo */
+  --wave: #567cbd;        /* la vague : grands titres et dessins seulement (4 : 1 sur blanc) */
+  --blue: #32659e;        /* la vague sous le lagon : section du cours, libellés (6 : 1 sur blanc) */
+  --lagoon: #96d1d9;      /* la mer */
+  --sun: #faec9c;         /* le soleil */
+  --navy: #232552;        /* l'écriture : texte, pied de page */
+  /* Relevée sur le camion : les boutons d'action */
+  --accent: #8a1c2e;
+  --accent-hover: #6f1524;
+  /* Dérivées */
+  --ink: #454b6b;         /* texte secondaire */
+  --mist: #f6f2e9;        /* la plage (#e1d8c5) éclaircie : cartes sur fond blanc */
+  --on-navy-soft: #d3e6ea;
+  --line: rgba(35, 37, 82, .22);
+  --line-strong: rgba(35, 37, 82, .34);
   --g-star: #fbbc04;
   --g-blue: #1967d2;
   --font: "Barlow", "Helvetica Neue", Arial, sans-serif;
@@ -44,7 +50,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--white); }
-body { margin: 0; background: var(--white); color: var(--navy); font: 500 var(--fs-body)/1.6 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(63, 98, 168, .18); }
+body { margin: 0; background: var(--white); color: var(--navy); font: 500 var(--fs-body)/1.6 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: rgba(86, 124, 189, .18); }
 img, svg { display: block; max-width: 100%; }
 p { margin: 0; text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -73,6 +79,9 @@ h3 { line-height: 1.1; }
 .btn-lg { min-height: 60px; padding: 0 40px; }
 .btn-cta, .btn-phone { background: var(--accent); color: var(--white); }
 .btn-cta:hover, .btn-phone:hover { background: var(--accent-hover); }
+/* Sur le bleu nuit, le bordeaux se perd : l'action prend le jaune du soleil */
+.end .btn-phone, .menu .btn-cta { background: var(--sun); color: var(--navy); }
+.end .btn-phone:hover, .menu .btn-cta:hover { background: var(--white); }
 .btn-mail { box-shadow: inset 0 0 0 1.5px currentColor; color: var(--white); font-size: 18px; letter-spacing: .02em; text-transform: none; }
 .btn-mail:hover { background: var(--white); color: var(--navy); }
 
@@ -99,11 +108,11 @@ h3 { line-height: 1.1; }
 /* Le clip précédent reste plein sous le nouveau pendant le fondu, sinon la photo se voit au travers */
 .hero-video.is-under { opacity: 1; z-index: 1; transition: none; }
 .hero-video.is-active { opacity: 1; z-index: 2; }
-.hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(27, 33, 80, .45) 0%, rgba(27, 33, 80, 0) 30%); }
+.hero-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(35, 37, 82, .45) 0%, rgba(35, 37, 82, 0) 30%); }
 .hero-foam { fill: var(--white); }
-/* Deux nappes bleues sous l'écume, comme du papier découpé */
-.hero-mid { fill: #a9c0ea; opacity: .8; }
-.hero-deep { fill: var(--blue); opacity: .26; }
+/* Le lagon puis le bleu de la vague sous l'écume, comme du papier découpé */
+.hero-mid { fill: var(--lagoon); opacity: .92; }
+.hero-deep { fill: var(--wave); opacity: .42; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-mid { animation: drift 9s ease-in-out infinite alternate; }
   .hero-deep { animation: drift 13s ease-in-out -4s infinite alternate-reverse; }
@@ -111,7 +120,7 @@ h3 { line-height: 1.1; }
   @keyframes drift { from { transform: translate(-5px, 0); } to { transform: translate(8px, -7px); } }
 }
 .hero-shape { display: none; }
-.hero-swell { position: absolute; left: 0; bottom: -2px; width: 100%; height: max(140px, 27.5vw); overflow: visible; pointer-events: none; }
+.hero-swell { position: absolute; left: 0; bottom: -2px; width: 100%; height: max(130px, 27.5vw); overflow: visible; pointer-events: none; }
 
 .hero-progress { position: absolute; top: var(--s-2); left: var(--side); z-index: 1; display: flex; gap: 6px; opacity: 0; transition: opacity .4s; }
 .hero.is-playing .hero-progress { opacity: 1; }
@@ -123,7 +132,7 @@ h3 { line-height: 1.1; }
 
 .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; max-width: 760px; padding: var(--s-1) var(--side) var(--s-6); }
 .hero-kicker { font-size: var(--fs-small); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
-.hero h1 { --title: var(--blue); font-size: clamp(88px, 12vw, 176px); line-height: .84; color: var(--blue); }
+.hero h1 { --title: var(--wave); font-size: clamp(88px, 12vw, 176px); line-height: .84; color: var(--wave); }
 .hero h1 span { display: block; }
 .hero h1 .outline { -webkit-text-stroke-width: 2.5px; }
 .hero-lede { max-width: 34ch; font-size: var(--fs-lede); line-height: 1.4; color: var(--ink); }
@@ -142,10 +151,10 @@ h3 { line-height: 1.1; }
   .hero-swell { display: none; }
   .nav { padding: 28px var(--side) 0; }
   /* Les liens flottent dans une bulle d'écume : lisibles sur la vidéo comme sur la lèvre blanche */
-  .nav-links { padding: 2px 28px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(27, 33, 80, .08), 0 8px 24px rgba(27, 33, 80, .16); }
-  .hero-progress { top: auto; left: auto; right: 17vw; bottom: 27%; }
-  /* Le titre reste sur le blanc : le creux de la vague commence à 39,5 % de la largeur */
-  .hero-copy { max-width: calc(39.5vw - 24px); padding: 0 0 0 var(--side); }
+  .nav-links { padding: 2px 28px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(35, 37, 82, .08), 0 8px 24px rgba(35, 37, 82, .16); }
+  .hero-progress { top: auto; left: auto; right: var(--side); bottom: 26vw; }
+  /* Le titre reste sur le blanc : la vague commence à 34 % de la largeur */
+  .hero-copy { max-width: calc(34vw - 16px); padding: 0 0 0 var(--side); }
   .hero-lede { max-width: 22ch; }
 }
 
@@ -176,12 +185,15 @@ h3 { line-height: 1.1; }
 .swell { position: relative; z-index: 1; display: block; line-height: 0; }
 /* Proportions gardées (slice) : les rouleaux ne s'écrasent plus ; le tracé dépasse en bas pour couvrir le joint */
 .swell svg { display: block; width: 100%; height: max(120px, 16.7vw); overflow: visible; }
-.swell-to-blue { --above: var(--white); --below: var(--blue); --between: #b9c9e8; }
-.swell-to-white { --above: var(--blue); --below: var(--white); --between: #7f9ad0; }
-.swell-to-navy { --above: var(--white); --below: var(--navy); --between: #a9bbe0; }
+.swell-to-blue { --above: var(--white); --below: var(--blue); --between: var(--lagoon); }
+.swell-to-white { --above: var(--blue); --below: var(--white); --between: var(--lagoon); }
+.swell-to-navy { --above: var(--white); --below: var(--navy); --between: var(--lagoon); }
 .swell { background: var(--above); fill: var(--below); }
 .swell-back { fill: var(--between); }
 .swell-holes { fill: var(--between); }
+/* Le soleil du logo se lève derrière la dernière houle */
+.swell .sun { position: absolute; right: 7%; bottom: 46%; width: clamp(96px, 14vw, 230px); height: auto; aspect-ratio: 1; fill: var(--sun); }
+.swell svg:not(.sun) { position: relative; }
 
 /* Algues : dans les marges, en transparence, seulement quand il y a la place */
 /* Le pied descend jusque dans la houle : même couleur qu'elle, il s'y fond */
@@ -205,12 +217,12 @@ h3 { line-height: 1.1; }
 .about-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .about-photo img { object-fit: cover; object-position: 58% 50%; clip-path: url(#galet); }
 .about-photo svg { overflow: visible; }
-.about-back { fill: #b9c9e8; }
+.about-back { fill: var(--lagoon); }
 .about-foam { fill: var(--white); pointer-events: none; }
 .perks { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-6) var(--s-7); padding-bottom: var(--s-6); }
 .perk { display: flex; flex-direction: column; gap: 12px; }
-/* Un petit clapot au-dessus de chaque point, jamais la même longueur */
-.perk::before { content: ""; width: var(--clapot, 96px); height: 12px; margin-bottom: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12'%3E%3Cpath d='M0 8c5 0 7-5 12-5s6 6 11 6 5-1 9-1' fill='none' stroke='%233f62a8' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 32px 12px repeat-x; transition: width .5s var(--ease); }
+/* Le double filet du logo : un petit clapot au-dessus de chaque point, jamais la même longueur */
+.perk::before { content: ""; width: var(--clapot, 96px); height: 16px; margin-bottom: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 7c5 0 7-5 12-5s6 6 11 6 5-1 9-1M0 13c5 0 7-5 12-5s6 6 11 6 5-1 9-1' fill='none' stroke='%23567cbd' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 32px 16px repeat-x; transition: width .5s var(--ease); }
 .perk:nth-child(2) { --clapot: 192px; }
 .perk:nth-child(3) { --clapot: 160px; }
 .perk:nth-child(4) { --clapot: 64px; }
@@ -254,7 +266,7 @@ html:not(.js) .price { display: none; }
 .card-link:hover svg { transform: translateX(3px); }
 .gear { margin-top: var(--s-1); }
 .gear li { display: flex; justify-content: space-between; gap: var(--s-2); padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .24); }
-.gear b { font-weight: 600; white-space: nowrap; }
+.gear b { color: var(--sun); font-weight: 600; white-space: nowrap; }
 
 /* Avis Google */
 .reviews { padding-top: var(--s-6); }
@@ -273,7 +285,7 @@ html:not(.js) .price { display: none; }
 .review-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .review-face { position: relative; flex: none; width: 40px; height: 40px; }
 .review-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: var(--white); font-weight: 600; object-fit: cover; }
-.review-g { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px rgba(27, 33, 80, .08); }
+.review-g { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px rgba(35, 37, 82, .08); }
 .review-g .g-logo { width: 11px; height: 11px; }
 .review-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .review-name { display: block; padding: 12px 0; margin: -12px 0; overflow: hidden; color: var(--navy); font-weight: 600; line-height: 20px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
@@ -309,6 +321,7 @@ a.review-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Contact, sur le bleu nuit */
 .end { --title: var(--white); --focus: var(--white); position: relative; padding: var(--s-5) var(--side) var(--s-6); background: var(--navy); color: var(--white); }
 .end-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.end-title .outline { --title: var(--sun); }
 .end-title { font: 600 var(--fs-h2)/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .contact-label { margin-bottom: -12px; color: var(--on-navy-soft); }
 .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
