@@ -4,6 +4,13 @@ Site one-page pour Mojo Surf, école de surf itinérante en Vendée (Saint-Gille
 
 En ligne : https://louistinti.github.io/mojo-surf/ (GitHub Pages, publié depuis la branche `main`, mis à jour à chaque push).
 
+Deux refontes à comparer, en ligne à côté de la version actuelle et non indexées par Google :
+
+- https://louistinti.github.io/mojo-surf/refonte/ : copie de la branche `refonte`, dans `refonte/`.
+- https://louistinti.github.io/mojo-surf/blanc-liquide/ : copie de la branche `claude/refonte-blanc-liquide-9c96e6`, dans `blanc-liquide/`.
+
+Ces dossiers sont des copies de `index.html` et `assets/` : pour les mettre à jour, modifier la branche puis recopier (avec les adresses du sous-dossier et la balise `noindex`).
+
 - Un seul fichier, `index.html` : HTML, CSS et JS sans dépendance, polices Outfit et Nunito via Google Fonts.
 - Carte illustrée en SVG avec un camion rouge qui se déplace de spot en spot, synchronisée avec le carrousel.
 - Prix du cours collectif affiché selon la saison (20 € hors saison, 25 € du 1er avril au 30 septembre), calculé à partir de la date du jour.
