@@ -1,6 +1,6 @@
 # Mojo Surf, version « Blanc liquide » : où regarder
 
-Site d'une page, sans dépendance. Lire la ligne qui correspond à la demande, et s'arrêter là.
+Version retenue, sur `main`. `main` est publiée sur GitHub Pages à chaque envoi. Site d'une page, sans dépendance. Lire la ligne qui correspond à la demande, et s'arrêter là.
 
 | La demande porte sur | Lire | Tests |
 |---|---|---|
@@ -19,6 +19,8 @@ Site d'une page, sans dépendance. Lire la ligne qui correspond à la demande, e
 
 - `index.html` en entier : 77 Ko, surtout des tracés de vagues écrits par `scripts/vagues.mjs`.
 - `docs/superpowers/` : plans de la première refonte.
+- `refonte/` et la branche `refonte` : piste non retenue.
+- `blanc-liquide/` : simple renvoi vers la racine.
 
 ## Règles pour toute modification
 
