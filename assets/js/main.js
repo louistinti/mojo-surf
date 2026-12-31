@@ -66,14 +66,16 @@ const next = avis.querySelector('.reviews-next');
 
 function updateReviews() {
   // « Lire la suite » n'apparaît que si le texte est coupé.
-  track.querySelectorAll('.review:not(.is-open)').forEach(card => {
+  // Toutes les mesures d'abord, les changements ensuite : les alterner relance la mise en page à chaque avis.
+  const cards = [...track.querySelectorAll('.review:not(.is-open)')].map(card => {
     const text = card.querySelector('.review-text');
-    card.querySelector('.review-more').hidden = text.scrollHeight <= text.clientHeight + 1;
+    return { more: card.querySelector('.review-more'), cut: text.scrollHeight > text.clientHeight + 1 };
   });
-  const max = track.scrollWidth - track.clientWidth - 2;
+  const max = track.scrollWidth - track.clientWidth - 2, left = track.scrollLeft;
+  cards.forEach(({ more, cut }) => { more.hidden = !cut; });
   prev.hidden = next.hidden = max <= 0;
-  prev.disabled = track.scrollLeft <= 2;
-  next.disabled = track.scrollLeft >= max;
+  prev.disabled = left <= 2;
+  next.disabled = left >= max;
 }
 
 function renderReviews(data) {
@@ -84,7 +86,7 @@ function renderReviews(data) {
   rating.innerHTML = ratingLabel(data);
   avis.classList.remove('is-empty');
   [track, rating].forEach(el => { el.hidden = false; });
-  updateReviews();
+  requestAnimationFrame(updateReviews);
 }
 
 const step = () => (track.firstElementChild?.getBoundingClientRect().width || 0) + 16;

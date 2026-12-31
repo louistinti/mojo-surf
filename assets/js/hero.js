@@ -64,7 +64,7 @@ export function startHeroMontage(root, clips, seconds) {
     v.playsInline = true;
     v.setAttribute('playsinline', '');
     v.setAttribute('aria-hidden', 'true');
-    v.preload = i === 0 ? 'auto' : 'none'; // le suivant se charge à l'approche de son tour
+    v.preload = i === 0 ? 'auto' : 'metadata';
     v.loop = single;
     v.src = src;
     media.appendChild(v);
