@@ -5,7 +5,7 @@ async page => {
   return await page.evaluate(() => {
     const issues = [];
     const need = sel => { if (!document.querySelector(sel)) issues.push(`manque ${sel}`); };
-    ['.page > nav.nav', 'main', '#hero .hero-media', '#hero .hero-progress', '#hero .hero-shape', '#hero .hero-swell', '#a-propos', '#cours', '#contact',
+    ['.page > nav.nav', 'main', '#hero .hero-media', '#hero .hero-progress', '#hero .motion-toggle', '#hero .hero-shape', '#hero .hero-swell', '#a-propos', '#cours', '#contact',
      '#avis .reviews-track', '#avis a.reviews-link', '#faq details', 'footer', '[data-price]', '[data-price-schedule]',
      'a[href="tel:+33614263642"]', 'a[href="mailto:mojosurf360@gmail.com"]', '.swell svg animate'].forEach(need);
     if (document.querySelector('canvas.river')) issues.push('ancienne vague canvas.river encore présente');

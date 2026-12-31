@@ -12,6 +12,8 @@ Site d'une page, sans dépendance. Lire la ligne qui correspond à la demande, e
 | Le calcul du prix selon la date | `assets/js/pricing.js` | `tests/pricing.test.js` |
 | L'affichage des avis | `assets/js/reviews.js` | `tests/reviews.test.js` |
 | Les animations réduites | `assets/js/motion.js` | `tests/motion.test.js` |
+| Le bouton pause (vidéo, vagues, algues) | `.motion-toggle` dans `assets/js/main.js` et `style.css` | `tests/hero.test.js`, `tests/motion.test.js` |
+| Les polices | `@font-face` en tête de `assets/css/style.css`, fichiers dans `assets/fonts/` | `tests/repo.test.js` |
 | Le menu, le reste du comportement | `assets/js/main.js` | page ouverte |
 | Lancer, remplacer les vidéos, publier | `README.md` | |
 

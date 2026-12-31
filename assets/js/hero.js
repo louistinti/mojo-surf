@@ -22,12 +22,27 @@ export function bringForward(videos, next) {
 }
 
 /**
+ * Retient le montage tant qu'il reste au moins une raison (onglet caché, ouverture hors écran, pause du visiteur).
+ * `apply(true)` à la première raison, `apply(false)` quand la dernière disparaît.
+ */
+export function makeHold(apply) {
+  const reasons = new Set();
+  return (reason, on) => {
+    const before = reasons.size > 0;
+    if (on) reasons.add(reason); else reasons.delete(reason);
+    const now = reasons.size > 0;
+    if (now !== before) apply(now);
+  };
+}
+
+/**
  * Montage en boucle de l'ouverture : fondu entre les clips toutes les `seconds` secondes,
  * barre de progression en 4 segments. Un clip n'apparaît qu'une fois prêt ; en attendant, le précédent continue.
  * La photo ne sert qu'avant le premier clip, ou si rien ne peut être lu.
+ * Renvoie hold(raison, oui) pour l'arrêter et le relancer, ou null si le montage ne démarre pas.
  */
 export function startHeroMontage(root, clips, seconds) {
-  if (!root) return;
+  if (!root) return null;
   const media = root.querySelector('.hero-media');
   const segments = [...root.querySelectorAll('.hero-progress i')];
   const small = window.matchMedia('(max-width: 860px)').matches;
@@ -37,7 +52,7 @@ export function startHeroMontage(root, clips, seconds) {
     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     saveData: Boolean(navigator.connection && navigator.connection.saveData),
   });
-  if (!ok || !media) return;
+  if (!ok || !media) return null;
 
   const single = sources.length === 1;
   const steps = single ? segments.length : sources.length;
@@ -49,7 +64,7 @@ export function startHeroMontage(root, clips, seconds) {
     v.playsInline = true;
     v.setAttribute('playsinline', '');
     v.setAttribute('aria-hidden', 'true');
-    v.preload = i === 0 ? 'auto' : 'metadata';
+    v.preload = i === 0 ? 'auto' : 'none'; // le suivant se charge à l'approche de son tour
     v.loop = single;
     v.src = src;
     media.appendChild(v);
@@ -59,6 +74,7 @@ export function startHeroMontage(root, clips, seconds) {
   let index = 0;
   let timer = null;
   let started = false;
+  let held = false;
   let turn = 0; // numéro du dernier changement demandé : un clip prêt trop tard est ignoré
 
   const paint = () => {
@@ -98,7 +114,7 @@ export function startHeroMontage(root, clips, seconds) {
       const next = (index + 1) % steps;
       let ok = true;
       if (!single) ok = await show(next).catch(() => null);
-      if (ok === false) return; // un changement plus récent a pris la main
+      if (ok === false || held) return; // un changement plus récent a pris la main, ou le montage est arrêté
       index = next;
       if (ok) paint();
       schedule();
@@ -116,19 +132,24 @@ export function startHeroMontage(root, clips, seconds) {
     started = true;
     root.classList.add('is-playing');
     paint();
-    schedule();
+    if (held) stop(); else schedule();
   }).catch(abort);
 
-  document.addEventListener('visibilitychange', () => {
-    if (!started) return;
-    if (document.hidden) {
-      turn++;
-      clearTimeout(timer);
-      videos.forEach(v => v.pause());
-    } else {
-      paint();
-      show(index).catch(() => {});
-      schedule();
-    }
+  function stop() {
+    turn++;
+    clearTimeout(timer);
+    videos.forEach(v => v.pause());
+  }
+
+  const hold = makeHold(on => {
+    held = on;
+    if (!started) return; // arrêté dès que le premier clip est prêt
+    if (on) { stop(); return; }
+    paint();
+    show(index).catch(() => {});
+    schedule();
   });
+  document.addEventListener('visibilitychange', () => hold('onglet', document.hidden));
+  new IntersectionObserver(entries => hold('hors-ecran', !entries[entries.length - 1].isIntersecting)).observe(root);
+  return hold;
 }

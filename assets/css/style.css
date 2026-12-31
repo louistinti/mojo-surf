@@ -48,6 +48,11 @@
   --focus: var(--navy);
 }
 
+/* Polices servies par le site (licence OFL, assets/fonts/OFL.txt) */
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); }
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; background: var(--white); }
@@ -133,6 +138,16 @@ h3 { line-height: 1.1; }
 .hero-progress i.run::after { animation: clip-fill var(--clip-duration, 4s) linear forwards; }
 @keyframes clip-fill { to { transform: scaleX(1); } }
 
+/* Pause : tout ce qui bouge en boucle s'arrête d'un coup */
+.motion-toggle { position: absolute; top: var(--s-2); right: var(--side); z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--white); color: var(--navy); cursor: pointer; touch-action: manipulation; transition: background-color .2s, color .2s; }
+.motion-toggle:hover { background: var(--navy); color: var(--white); }
+/* Double contour : le bleu nuit seul se perdrait sur la vidéo */
+.motion-toggle:focus-visible { box-shadow: 0 0 0 3px var(--white), 0 0 0 7px var(--white); }
+.motion-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.motion-toggle .ico-play { fill: currentColor; }
+html:not(.is-paused) .ico-play, .is-paused .ico-pause { display: none; }
+.is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
 .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; max-width: 760px; padding: var(--s-1) var(--side) var(--s-6); }
 .hero-kicker { font-size: var(--fs-small); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
 .hero h1 { --title: var(--wave); font-size: clamp(88px, 12vw, 176px); line-height: .84; color: var(--wave); }
@@ -159,7 +174,8 @@ h3 { line-height: 1.1; }
   .nav.is-stuck .nav-links { box-shadow: none; }
   /* Les liens flottent dans une bulle d'écume : lisibles sur la vidéo comme sur la lèvre blanche */
   .nav-links { padding: 2px 28px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px rgba(35, 38, 76, .08), 0 8px 24px rgba(35, 38, 76, .16); transition: box-shadow .25s ease; }
-  .hero-progress { top: auto; left: auto; right: var(--side); bottom: 26vw; }
+  .hero-progress { top: auto; left: auto; right: calc(var(--side) + 64px); bottom: 26vw; }
+  .motion-toggle { top: auto; bottom: calc(26vw - 22px); }
   /* Le titre reste sur le blanc : la vague commence à 34 % de la largeur */
   .hero-copy { max-width: calc(34vw - 16px); padding: 0 0 0 var(--side); }
   .hero-lede { max-width: 22ch; }
@@ -300,8 +316,11 @@ a.review-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .review-when { color: var(--ink); font-size: var(--fs-small); }
 .review-stars { color: var(--g-star); font-size: 18px; letter-spacing: 1px; line-height: 1.2; }
 .review-text { color: var(--ink); font-size: 18px; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
-.review-more { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin: -10px 0 -12px; color: var(--g-blue); font-weight: 600; text-decoration: none; }
-.review-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.review.is-open .review-text { display: block; -webkit-line-clamp: none; line-clamp: none; }
+/* Un avis déplié ne laisse pas de vide sous ses voisins */
+.reviews-track:has(.is-open) { align-items: start; }
+.review-more, .review-link { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin: -10px 0 -12px; padding: 0; border: 0; background: none; color: var(--g-blue); font: 600 var(--fs-body)/1.6 var(--font); text-decoration: none; cursor: pointer; touch-action: manipulation; }
+.review-more:hover, .review-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .reviews-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .reviews-nav button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px var(--navy); color: var(--navy); cursor: pointer; transition: background-color .2s, color .2s; }
 .reviews-nav button:hover:not(:disabled) { background: var(--navy); color: var(--white); }

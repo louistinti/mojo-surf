@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clipSources, canPlayMontage, bringForward } from '../assets/js/hero.js';
+import { clipSources, canPlayMontage, bringForward, makeHold } from '../assets/js/hero.js';
 
 test('chaîne simple : même source sur grand et petit écran', () => {
   assert.deepEqual(clipSources(['a.mp4'], false), ['a.mp4']);
@@ -30,4 +30,16 @@ test('fondu : le clip précédent reste plein sous le nouveau, la photo ne se vo
     assert.equal(bringForward(videos, videos[i]), before);
     assert.deepEqual(videos.map(v => [...v.s].join()), videos.map(v => (v === videos[i] ? 'is-active' : v === before ? 'is-under' : '')));
   }
+});
+
+test('pause : le montage ne repart que lorsque plus rien ne le retient', () => {
+  const calls = [];
+  const hold = makeHold(on => calls.push(on));
+  hold('visiteur', true);
+  hold('hors-ecran', true);
+  hold('hors-ecran', false);
+  assert.deepEqual(calls, [true]);
+  hold('visiteur', false);
+  hold('visiteur', false);
+  assert.deepEqual(calls, [true, false]);
 });

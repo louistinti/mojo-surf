@@ -14,10 +14,17 @@ export function syncSvgMotion(svgs, reduce) {
   }
 }
 
-/** Applique la préférence « réduire les animations » maintenant et à chaque changement. */
+/**
+ * Applique la préférence « réduire les animations » maintenant et à chaque changement.
+ * Renvoie pause(oui) pour le bouton du visiteur : les houles s'arrêtent là où elles sont, sans sauter.
+ */
 export function watchReducedMotion(svgs, mq) {
-  const apply = () => syncSvgMotion(svgs, mq.matches);
+  let paused = false;
+  const apply = () => {
+    if (paused && !mq.matches) svgs.forEach(s => s.pauseAnimations?.());
+    else syncSvgMotion(svgs, mq.matches);
+  };
   apply();
   if (typeof mq.addEventListener === 'function') mq.addEventListener('change', apply);
-  return apply;
+  return { pause(on) { paused = on; apply(); } };
 }

@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { collectifPrice } from './pricing.js';
 import { startHeroMontage } from './hero.js';
 import { watchReducedMotion } from './motion.js';
-import { loadReviews, normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel } from './reviews.js';
+import { loadReviews, normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel, moreLabel } from './reviews.js';
 
 document.documentElement.classList.add('js');
 
@@ -42,52 +42,84 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---------- Montage vidéo de l'ouverture ---------- */
-startHeroMontage(document.getElementById('hero'), CONFIG.heroClips, CONFIG.heroClipSeconds);
+/* ---------- Vidéo de l'ouverture, vagues et algues : un seul bouton pour tout arrêter ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+const holdHero = startHeroMontage(document.getElementById('hero'), CONFIG.heroClips, CONFIG.heroClipSeconds);
+const swells = watchReducedMotion([...document.querySelectorAll('.swell svg')], reduce);
 
-/* ---------- Houles entre les sections : figées si le visiteur réduit les animations ---------- */
-watchReducedMotion([...document.querySelectorAll('.swell svg')], window.matchMedia('(prefers-reduced-motion: reduce)'));
+const motionBtn = document.querySelector('.motion-toggle');
+const showMotionBtn = () => { motionBtn.hidden = reduce.matches; }; // rien ne bouge : rien à arrêter
+showMotionBtn();
+reduce.addEventListener('change', showMotionBtn);
+motionBtn.addEventListener('click', () => {
+  const paused = document.documentElement.classList.toggle('is-paused');
+  motionBtn.setAttribute('aria-label', paused ? 'Relancer les animations' : 'Mettre les animations en pause');
+  holdHero?.('visiteur', paused);
+  swells.pause(paused);
+});
 
 /* ---------- Avis Google ---------- */
-async function initReviews() {
-  const section = document.getElementById('avis');
-  const link = section.querySelector('.reviews-link');
-  link.href = CONFIG.google.mapsUrl;
-  // Données simulées pour les tests en local uniquement.
-  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const live = isLocal && window.__mockPlace ? normalizePlace(window.__mockPlace) : await loadReviews(CONFIG.google);
-  const data = live && live.reviews.length ? live : fallbackReviews(CONFIG.google);
-  if (!data || !data.reviews.length) return; // la section garde le titre et le bouton vers Google
+const avis = document.getElementById('avis');
+const track = avis.querySelector('.reviews-track');
+const prev = avis.querySelector('.reviews-prev');
+const next = avis.querySelector('.reviews-next');
 
-  const track = section.querySelector('.reviews-track');
-  const rating = section.querySelector('.reviews-rating');
+function updateReviews() {
+  // « Lire la suite » n'apparaît que si le texte est coupé.
+  track.querySelectorAll('.review:not(.is-open)').forEach(card => {
+    const text = card.querySelector('.review-text');
+    card.querySelector('.review-more').hidden = text.scrollHeight <= text.clientHeight + 1;
+  });
+  const max = track.scrollWidth - track.clientWidth - 2;
+  prev.hidden = next.hidden = max <= 0;
+  prev.disabled = track.scrollLeft <= 2;
+  next.disabled = track.scrollLeft >= max;
+}
+
+function renderReviews(data) {
+  const rating = avis.querySelector('.reviews-rating');
+  avis.querySelector('.reviews-link').href = (data && data.url) || CONFIG.google.mapsUrl;
+  if (!data || !data.reviews.length) return; // la section garde le titre et le bouton vers Google
   track.innerHTML = reviewsMarkup(data);
   rating.innerHTML = ratingLabel(data);
-  if (data.url) link.href = data.url;
-  section.classList.remove('is-empty');
+  avis.classList.remove('is-empty');
   [track, rating].forEach(el => { el.hidden = false; });
-
-  const prev = section.querySelector('.reviews-prev');
-  const next = section.querySelector('.reviews-next');
-  const step = () => (track.firstElementChild?.getBoundingClientRect().width || 0) + 16;
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth - 2;
-    prev.hidden = next.hidden = max <= 0;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
-  };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  updateReviews();
 }
+
+const step = () => (track.firstElementChild?.getBoundingClientRect().width || 0) + 16;
+prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+track.addEventListener('scroll', updateReviews, { passive: true });
+window.addEventListener('resize', updateReviews);
+document.fonts?.ready.then(updateReviews); // la coupure dépend de la police
+track.addEventListener('click', e => {
+  const btn = e.target.closest('.review-more');
+  if (!btn) return;
+  const card = btn.closest('.review');
+  const open = card.classList.toggle('is-open');
+  const label = moreLabel(card.querySelector('.review-name').textContent, open);
+  btn.setAttribute('aria-expanded', String(open));
+  btn.setAttribute('aria-label', label.name);
+  btn.textContent = label.text;
+});
+
+// Les avis de config.js s'affichent tout de suite : chargés pendant le défilement, ils décalaient la page
+// et « Contacter » s'arrêtait avant le numéro de téléphone.
+renderReviews(fallbackReviews(CONFIG.google));
+
 // Google n'est appelé que si le visiteur approche de la section, pour ménager le quota gratuit.
-const avis = document.getElementById('avis');
-const avisIO = new IntersectionObserver(entries => {
-  if (entries.some(e => e.isIntersecting)) { avisIO.disconnect(); initReviews(); }
-}, { rootMargin: '600px 0px' });
-avisIO.observe(avis);
+// Données simulées pour les tests en local uniquement.
+const mock = ['localhost', '127.0.0.1'].includes(location.hostname) && window.__mockPlace;
+if (mock || (CONFIG.google.apiKey && CONFIG.google.placeId)) {
+  const avisIO = new IntersectionObserver(async entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    avisIO.disconnect();
+    const live = mock ? normalizePlace(mock) : await loadReviews(CONFIG.google);
+    if (live && live.reviews.length) renderReviews(live);
+  }, { rootMargin: '600px 0px' });
+  avisIO.observe(avis);
+}
 
 /* ---------- Apparitions au défilement ---------- */
 const io = new IntersectionObserver(entries => {

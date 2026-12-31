@@ -16,3 +16,11 @@ test('le README plafonne les appels Google sous le quota gratuit (≤ 33 par jou
   const cap = Number((r.match(/limiter les requêtes par jour \(par exemple (\d+)\)/) || [])[1]);
   assert.ok(cap > 0 && cap <= 33, `plafond trouvé : ${cap}`);
 });
+
+test('les polices sont servies par le site, sans appel à Google Fonts', () => {
+  const css = read('assets/css/style.css');
+  assert.doesNotMatch(read('index.html') + css, /fonts\.(googleapis|gstatic)\.com/);
+  const files = [...css.matchAll(/url\("?\.\.\/fonts\/([^")]+)/g)].map(m => m[1]);
+  assert.equal(files.length, 3);
+  files.forEach(f => assert.equal(readFileSync(new URL(`../assets/fonts/${f}`, import.meta.url)).toString('latin1', 0, 4), 'wOF2'));
+});

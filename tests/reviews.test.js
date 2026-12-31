@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel, loadReviews } from '../assets/js/reviews.js';
+import { normalizePlace, fallbackReviews, reviewsMarkup, ratingLabel, loadReviews, moreLabel } from '../assets/js/reviews.js';
 import { CONFIG } from '../assets/js/config.js';
 
 const review = (over = {}) => ({
@@ -37,9 +37,10 @@ test('le texte original est préféré à la traduction automatique', () => {
   assert.equal(data.reviews[0].text, 'Super cours');
 });
 
-test('lien « Lire sur Google » vers l’avis, sinon vers la fiche', () => {
-  const html = reviewsMarkup({ rating: 5, count: 1, url: 'https://maps.google.com/?cid=1', reviews: [{ author: 'Léa', authorUrl: '', photo: '', stars: 5, text: 'Top', when: '', link: '' }] });
-  assert.match(html, /<a class="review-more" href="https:\/\/maps\.google\.com\/\?cid=1"/);
+test('lien « Voir sur Google » seulement quand Google donne l’adresse de l’avis lui-même', () => {
+  const lea = link => reviewsMarkup({ rating: 5, count: 1, url: 'https://maps.google.com/?cid=1', reviews: [{ author: 'Léa', authorUrl: '', photo: '', stars: 5, text: 'Top', when: '', link }] });
+  assert.match(lea('https://g/avis'), /<a class="review-link" href="https:\/\/g\/avis"[^>]*aria-label="Voir sur Google l’avis de Léa">Voir sur Google<\/a>/);
+  assert.doesNotMatch(lea(''), /review-link|cid=1/);
 });
 
 test('le texte et le nom sont échappés', () => {
@@ -71,9 +72,15 @@ test('sans photo, une pastille avec l’initiale, cachée aux lecteurs d’écra
   assert.match(reviewsMarkup({ rating: 5, count: 1, url: 'u', reviews: [one()] }), /<span class="review-avatar" aria-hidden="true">C<\/span>/);
 });
 
-test('« Lire la suite » dit de quel avis il s’agit pour les lecteurs d’écran', () => {
+test('« Lire la suite » est un bouton masqué au départ, son nom reprend le texte visible', () => {
   const html = reviewsMarkup({ rating: 5, count: 1, url: 'https://g/1', reviews: [one()] });
-  assert.match(html, /<a class="review-more" href="https:\/\/g\/1" target="_blank" rel="noopener" aria-label="Lire l’avis de Camille R\. sur Google">Lire la suite<\/a>/);
+  assert.match(html, /<button class="review-more" type="button" aria-expanded="false" aria-label="Lire la suite de l’avis de Camille R\." hidden>Lire la suite<\/button>/);
+  assert.deepEqual(moreLabel('Léa', true), { text: 'Réduire', name: 'Réduire l’avis de Léa' });
+  for (const open of [true, false]) { const l = moreLabel('Léa', open); assert.ok(l.name.startsWith(l.text)); }
+});
+
+test('les avis sont des éléments de liste', () => {
+  assert.match(reviewsMarkup({ rating: 5, count: 1, url: '', reviews: [one()] }), /^<li class="review">/);
 });
 
 test('sans clé ni identifiant, aucun appel et null', async () => {
@@ -90,7 +97,6 @@ test('sans clé, les avis de secours de config.js sont au format attendu et poin
     assert.ok(r.author && r.text.length > 40, `avis incomplet : ${r.author}`);
     assert.ok(r.stars >= 1 && r.stars <= 5);
   });
-  assert.match(reviewsMarkup(data), /class="review-more" href="https:\/\/maps\.app\.goo\.gl\//);
 });
 
 test('sélection de secours vide ou absente : null', () => {

@@ -37,3 +37,17 @@ test('la préférence est suivie quand le visiteur la change', () => {
 test('un élément sans API d’animation SVG est ignoré sans erreur', () => {
   assert.doesNotThrow(() => syncSvgMotion([{}], true));
 });
+
+test('pause du visiteur : figé sur place, et la reprise respecte les animations réduites', () => {
+  const svg = fakeSvg();
+  const mq = { matches: false, addEventListener: () => {} };
+  const motion = watchReducedMotion([svg], mq);
+  motion.pause(true);
+  assert.equal(svg.paused, true);
+  assert.equal(svg.time, null, 'pas de saut à la forme de départ');
+  motion.pause(false);
+  assert.equal(svg.paused, false);
+  mq.matches = true;
+  motion.pause(false);
+  assert.equal(svg.paused, true);
+});
